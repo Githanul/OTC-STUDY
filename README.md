@@ -9,6 +9,10 @@ https://githanul.github.io/OTC-STUDY/
 - 스마트폰 브라우저에서 열면 홈 화면에 추가해 앱처럼 쓸 수 있습니다.
 - 인터넷 연결 없이도 동작합니다(모든 데이터가 `index.html` 안에 들어 있음).
 
+## 배포 메모
+
+이 저장소의 GitHub Pages는 **`gh-pages` 브랜치**(`/` 루트)에서 배포됩니다. `main`만 고치면 사이트에는 반영되지 않으니, 내용을 바꿀 때는 `main`과 `gh-pages` 두 브랜치에 함께 올리거나 GitHub 저장소 Settings → Pages에서 Source를 `main` / `(root)`로 바꿔 주세요.
+
 ## 파일
 
 | 파일 | 설명 |
