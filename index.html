@@ -1,0 +1,4455 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>경남 OTC 암기노트</title>
+<style>
+/* ============ tokens ============ */
+:root{
+  --paper:#f5f2ea; --surface:#fffdf8; --surface2:#efece2; --ink:#1b211b; --sub:#6c7367;
+  --line:#e0dbcd; --line2:#cfc9b8;
+  --accent:#14654a; --accent-ink:#0f4d38; --accent-soft:#e2efe7; --on-accent:#ffffff;
+  --amber:#b4761b; --amber-soft:#f7ecd7;
+  --red:#c0392b; --red-soft:#fbe8e4;
+  --shadow:0 1px 2px rgba(27,33,27,.05), 0 10px 24px -16px rgba(27,33,27,.45);
+  --radius:16px;
+  --cat-pm:#0f766e; --cat-patch:#c2410c; --cat-cold:#1d4ed8; --cat-vitamin:#a16207; --cat-topical:#7e22ce; --cat-digest:#b91c1c;
+  --tabh:64px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#0f1210; --surface:#181d18; --surface2:#20261f; --ink:#e9eeE6; --sub:#9aa595;
+    --line:#2b332a; --line2:#39422f;
+    --accent:#54c39a; --accent-ink:#8fe0c0; --accent-soft:#163025; --on-accent:#04120c;
+    --amber:#e0a94b; --amber-soft:#33280f;
+    --red:#ef8069; --red-soft:#3a1b16;
+    --shadow:0 1px 2px rgba(0,0,0,.5), 0 12px 26px -18px rgba(0,0,0,.9);
+    --cat-pm:#2dd4bf; --cat-patch:#fb923c; --cat-cold:#93b4ff; --cat-vitamin:#eab308; --cat-topical:#c084fc; --cat-digest:#f87171;
+  }
+}
+html[data-theme="light"]{
+  --paper:#f5f2ea; --surface:#fffdf8; --surface2:#efece2; --ink:#1b211b; --sub:#6c7367;
+  --line:#e0dbcd; --line2:#cfc9b8;
+  --accent:#14654a; --accent-ink:#0f4d38; --accent-soft:#e2efe7; --on-accent:#ffffff;
+  --amber:#b4761b; --amber-soft:#f7ecd7; --red:#c0392b; --red-soft:#fbe8e4;
+  --shadow:0 1px 2px rgba(27,33,27,.05), 0 10px 24px -16px rgba(27,33,27,.45);
+  --cat-pm:#0f766e; --cat-patch:#c2410c; --cat-cold:#1d4ed8; --cat-vitamin:#a16207; --cat-topical:#7e22ce; --cat-digest:#b91c1c;
+}
+html[data-theme="dark"]{
+  --paper:#0f1210; --surface:#181d18; --surface2:#20261f; --ink:#e9eee6; --sub:#9aa595;
+  --line:#2b332a; --line2:#39422f;
+  --accent:#54c39a; --accent-ink:#8fe0c0; --accent-soft:#163025; --on-accent:#04120c;
+  --amber:#e0a94b; --amber-soft:#33280f; --red:#ef8069; --red-soft:#3a1b16;
+  --shadow:0 1px 2px rgba(0,0,0,.5), 0 12px 26px -18px rgba(0,0,0,.9);
+  --cat-pm:#2dd4bf; --cat-patch:#fb923c; --cat-cold:#93b4ff; --cat-vitamin:#eab308; --cat-topical:#c084fc; --cat-digest:#f87171;
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:15px; line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(var(--tabh) + env(safe-area-inset-bottom) + 14px);
+}
+h1,h2,h3,h4{margin:0;line-height:1.25}
+button{font:inherit;color:inherit;cursor:pointer}
+.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+
+/* ============ header ============ */
+.topbar{
+  position:sticky;top:0;z-index:30;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:color-mix(in srgb, var(--paper) 86%, transparent);
+  border-bottom:1px solid var(--line);
+}
+.topbar-in{display:flex;align-items:center;gap:10px;padding:11px 14px;max-width:1080px;margin:0 auto}
+.brand{min-width:0}
+.logo{
+  width:38px;height:38px;border-radius:12px;flex:0 0 auto;
+  background:linear-gradient(150deg,var(--accent),color-mix(in srgb,var(--accent) 55%, #0b3b2c));
+  display:grid;place-items:center;box-shadow:0 6px 14px -8px rgba(20,101,74,.9)
+}
+.logo svg{width:21px;height:21px;display:block}
+.brand h1{font-family:Jua,"Apple SD Gothic Neo",Pretendard,sans-serif;font-size:19px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand p{margin:1px 0 0;font-size:11.5px;color:var(--sub);letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topright{margin-left:auto;display:flex;align-items:center;gap:8px}
+.stat{
+  display:flex;align-items:baseline;gap:4px;font-size:12px;color:var(--sub);white-space:nowrap;
+  background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 10px
+}
+.stat b{font-size:13px;color:var(--accent);font-family:"JetBrains Mono",monospace}
+.iconbtn{
+  width:36px;height:36px;border-radius:11px;border:1px solid var(--line);background:var(--surface);
+  display:grid;place-items:center
+}
+.iconbtn svg{width:17px;height:17px}
+
+/* ============ generic ============ */
+.view{display:none;padding-top:14px}
+.view.on{display:block}
+.sechead{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:2px 0 10px}
+.sechead h2{font-family:Jua,sans-serif;font-size:17px;font-weight:400}
+.sechead .tip{font-size:11.5px;color:var(--sub)}
+.note-line{font-size:12px;color:var(--sub);margin:8px 0 0}
+.card-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+
+/* ============ filters ============ */
+.filters{display:flex;gap:7px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none;min-width:0}
+.filters::-webkit-scrollbar{display:none}
+.fchip{
+  flex:0 0 auto;border:1px solid var(--line);background:var(--surface);color:var(--sub);
+  border-radius:999px;padding:6px 12px;font-size:12.5px;white-space:nowrap
+}
+.fchip.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+.searchrow{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+.search{
+  flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:var(--surface);
+  border:1px solid var(--line);border-radius:12px;padding:9px 12px
+}
+.search svg{width:15px;height:15px;color:var(--sub);flex:0 0 auto}
+.search input{border:0;background:transparent;outline:0;color:var(--ink);font-size:14px;width:100%}
+.search input::placeholder{color:var(--sub)}
+.count{font-size:12px;color:var(--sub);white-space:nowrap}
+
+/* ============ drug cards ============ */
+.grid{display:grid;grid-template-columns:1fr;gap:13px}
+@media (min-width:760px){ .grid{grid-template-columns:1fr 1fr} }
+@media (min-width:1040px){ .grid{grid-template-columns:1fr 1fr 1fr} }
+
+.dcard{perspective:1400px;position:relative}
+.dcard-inner{
+  position:relative;height:360px;transform-style:preserve-3d;will-change:transform;
+  transition:transform .55s cubic-bezier(.2,.75,.2,1)
+}
+.dcard.flip .dcard-inner{transform:rotateY(180deg)}
+.face{
+  position:absolute;inset:0;overflow:auto;border-radius:var(--radius);display:flex;flex-direction:column;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);
+  padding:0 14px 14px
+}
+.face.back{transform:rotateY(180deg)}
+.fin{padding-bottom:2px}
+.dkey{margin:7px 0 0;font-size:11.5px;line-height:1.45;color:var(--sub);word-break:keep-all;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.fbar{height:5px;margin:0 -14px 11px;background:var(--cat,var(--accent));border-radius:var(--radius) var(--radius) 0 0}
+.fhead{display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.badge{
+  font-size:10.5px;font-weight:700;letter-spacing:.02em;padding:3px 8px;border-radius:7px;
+  background:color-mix(in srgb, var(--cat) 14%, transparent);color:var(--cat);white-space:nowrap
+}
+.fspec{font-size:11px;color:var(--sub);margin-left:auto;text-align:right;line-height:1.3}
+.dname{font-size:17.5px;font-weight:800;letter-spacing:-.015em;word-break:keep-all;overflow-wrap:anywhere}
+.dname small{display:block;font-size:11px;font-weight:500;color:var(--sub);margin-top:3px;letter-spacing:0}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.pill{
+  display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);border-radius:999px;
+  background:var(--surface2);padding:3px 9px 3px 5px;font-size:12px;line-height:1.5;max-width:100%
+}
+.pill i{width:9px;height:9px;border-radius:50%;background:var(--cat);flex:0 0 auto;opacity:.85}
+.pill span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pill b{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;color:var(--sub)}
+.hint{
+  margin-top:auto;padding:12px 0 2px;text-align:center;font-size:11px;color:var(--sub);
+  background:linear-gradient(to top,var(--surface) 60%,transparent)
+}
+.sec-t{
+  font-size:11px;font-weight:800;letter-spacing:.09em;color:var(--accent);margin:12px 0 5px;
+  display:flex;align-items:center;gap:6px
+}
+.sec-t:first-of-type{margin-top:4px}
+.sec-t::after{content:"";flex:1;height:1px;background:var(--line)}
+.eff{font-size:13.5px;font-weight:700;letter-spacing:-.01em;margin:0;word-break:keep-all}
+.eff-full{font-size:11.5px;color:var(--sub);margin:5px 0 0;white-space:pre-line;word-break:keep-all}
+.ilist{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.ilist li{display:flex;gap:7px;align-items:baseline;font-size:12.5px;word-break:keep-all}
+.ilist li b{font-weight:700}
+.ilist li .amt{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--cat);font-weight:700;flex:0 0 auto}
+.ilist li .cls{font-size:10.5px;color:var(--sub);display:block}
+.alist{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.alist li{display:flex;gap:6px;font-size:12px;align-items:baseline;word-break:keep-all}
+.alist .an{font-weight:600}
+.alist .ar{
+  flex:0 0 auto;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:6px;
+  background:var(--accent-soft);color:var(--accent-ink)
+}
+.fold{margin:7px 0 0;font-size:11.5px;color:var(--sub)}
+.fold summary{cursor:pointer;color:var(--accent);font-weight:700;font-size:11px;list-style:none;
+  display:inline-flex;gap:5px;align-items:center;background:var(--accent-soft);padding:3px 8px;border-radius:7px}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::before{content:"▸";font-size:8px;line-height:1}
+.fold[open] summary::before{content:"▾"}
+.fold .eff-full{margin:6px 0 0}
+.keyline{
+  margin:11px 0 2px;padding:8px 10px;border-left:3px solid var(--cat,var(--accent));
+  background:var(--surface2);border-radius:0 8px 8px 0;font-size:11.5px;color:var(--sub);word-break:keep-all
+}
+.dfoot{display:flex;gap:7px;margin-top:9px}
+.tbtn{
+  flex:1;border:1px solid var(--line2);background:var(--surface);border-radius:11px;padding:8px 0;
+  font-size:12.5px;font-weight:700;color:var(--sub);display:flex;align-items:center;justify-content:center;gap:5px
+}
+.tbtn svg{width:13px;height:13px}
+.tbtn.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+.tbtn.conf.on{background:var(--amber-soft);border-color:var(--amber);color:var(--amber)}
+.mark{display:none;font-size:10px;font-weight:800;letter-spacing:.02em;padding:2px 7px;border-radius:7px;white-space:nowrap}
+.dcard.known .mark.ok{display:inline-block;background:var(--accent-soft);color:var(--accent-ink)}
+.dcard.confused .mark.conf{display:inline-block;background:var(--amber-soft);color:var(--amber)}
+
+/* ============ quiz ============ */
+.qcard{padding:16px 15px 14px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.qtag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--accent);letter-spacing:.03em;margin-bottom:8px}
+.qtag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.qtitle{font-size:16px;font-weight:800;letter-spacing:-.01em;word-break:keep-all}
+.qsub{font-size:12px;color:var(--sub);margin-top:4px}
+.qstem{
+  margin:12px 0;padding:12px 13px;border-radius:12px;background:var(--surface2);
+  border:1px dashed var(--line2);font-size:14px;font-weight:700;word-break:keep-all
+}
+.qstem .mono{font-size:12.5px;font-weight:600;color:var(--sub)}
+.opts{display:grid;gap:8px;margin:0 0 12px}
+.opt{
+  display:flex;align-items:center;gap:10px;text-align:left;width:100%;
+  border:1px solid var(--line2);background:var(--surface);border-radius:12px;padding:11px 12px;
+  font-size:13.5px;line-height:1.45;transition:.16s;word-break:keep-all
+}
+.opt .box{
+  width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line2);flex:0 0 auto;
+  display:grid;place-items:center;font-size:11px;font-weight:800;color:var(--sub)
+}
+.opt .box.rd{border-radius:50%}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.sel .box{border-color:var(--accent);background:var(--accent);color:var(--on-accent)}
+.opt.right{border-color:var(--accent);background:var(--accent-soft)}
+.opt.right .box{border-color:var(--accent);background:var(--accent);color:var(--on-accent)}
+.opt.wrong{border-color:var(--red);background:var(--red-soft)}
+.opt.wrong .box{border-color:var(--red);background:var(--red);color:#fff}
+.opt.missed{border-color:var(--amber);background:var(--amber-soft)}
+.opt:disabled{opacity:1}
+.opt.dim{opacity:.55}
+.actions{display:flex;gap:8px}
+.btn{
+  flex:1;border-radius:12px;padding:12px 14px;font-size:14px;font-weight:800;border:1px solid transparent;
+  background:var(--accent);color:var(--on-accent)
+}
+.btn.ghost{background:transparent;border-color:var(--line2);color:var(--ink);font-weight:700}
+.btn:disabled{opacity:.45}
+.feedback{margin-top:12px;font-size:13px;border-radius:12px;padding:11px 12px;border:1px solid var(--line);background:var(--surface2);display:none}
+.feedback.on{display:block}
+.feedback.ok{border-color:color-mix(in srgb,var(--accent) 45%, transparent);background:var(--accent-soft)}
+.feedback.no{border-color:color-mix(in srgb,var(--red) 45%, transparent);background:var(--red-soft)}
+.fb-head{font-weight:800;margin-bottom:5px;display:flex;align-items:center;gap:6px}
+.fb-body{font-size:12.5px;color:var(--ink);white-space:pre-line;word-break:keep-all}
+.fb-body .mono{color:var(--sub)}
+.qfoot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px}
+.qmeta{font-size:11.5px;color:var(--sub)}
+
+/* ============ match ============ */
+.matchboard{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:12px}
+.matchboard svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.mcol{display:grid;gap:9px;align-content:start;min-width:0}
+.mitem{
+  border:1px solid var(--line2);background:var(--surface);border-radius:12px;padding:10px 11px;
+  font-size:12.5px;line-height:1.4;text-align:left;word-break:keep-all;position:relative;z-index:2;
+  transition:.15s;min-height:52px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;
+  overflow:hidden;align-content:center
+}
+.mitem.sel{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 25%,transparent)}
+.mitem.done{border-style:dashed;opacity:.9;color:var(--sub)}
+.mitem.bad{animation:shake .3s;border-color:var(--red)}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.mround{display:flex;gap:8px;margin-top:14px}
+.win{
+  margin-top:12px;padding:14px;border-radius:14px;text-align:center;
+  background:var(--accent-soft);border:1px dashed color-mix(in srgb,var(--accent) 50%,transparent);display:none
+}
+.win.on{display:block;animation:pop .35s}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:scale(1);opacity:1}}
+.win b{font-family:Jua,sans-serif;font-size:17px;font-weight:400;display:block;margin-bottom:3px}
+
+/* ============ note ============ */
+.seg{display:flex;gap:6px;background:var(--surface2);padding:4px;border-radius:12px;margin-bottom:14px}
+.seg button{
+  flex:1;border:0;background:transparent;border-radius:9px;padding:8px 6px;font-size:13px;font-weight:700;color:var(--sub)
+}
+.seg button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.wlist{display:grid;gap:9px}
+.witem{padding:12px 13px;border-radius:13px;background:var(--surface);border:1px solid var(--line);display:flex;gap:10px;align-items:center}
+.witem .wt{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:6px;background:var(--red-soft);color:var(--red);flex:0 0 auto}
+.witem .wl{flex:1;min-width:0;font-size:13px;font-weight:700;word-break:keep-all}
+.witem .wl small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+  font-weight:500;color:var(--sub);font-size:11.5px;margin-top:2px}
+.witem .wgo{border:1px solid var(--line2);background:var(--surface2);border-radius:9px;padding:7px 10px;font-size:12px;font-weight:700;flex:0 0 auto}
+.empty{text-align:center;padding:34px 16px;color:var(--sub);font-size:13px;line-height:1.7}
+.empty svg{width:34px;height:34px;opacity:.5;margin-bottom:8px}
+
+/* ============ tabbar ============ */
+.tabbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;
+  background:color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom)
+}
+.tabbar-in{display:grid;grid-template-columns:repeat(5,1fr);max-width:760px;margin:0 auto}
+.tab{
+  border:0;background:transparent;padding:8px 2px 7px;display:flex;flex-direction:column;align-items:center;gap:3px;
+  color:var(--sub);font-size:10.5px;font-weight:700;letter-spacing:-.01em;height:var(--tabh);justify-content:center
+}
+.tab svg{width:20px;height:20px;stroke-width:1.8}
+.tab.on{color:var(--accent)}
+.tab .dot{width:4px;height:4px;border-radius:50%;background:var(--accent);opacity:0}
+.tab.on .dot{opacity:1}
+.src{margin:26px 0 8px;text-align:center;font-size:11px;color:var(--sub);line-height:1.7}
+.src a{color:var(--accent)}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#eafaf1" stroke-width="1.7" stroke-linecap="round">
+        <rect x="2.5" y="9" width="19" height="6" rx="3"/><path d="M12 9v6M5.5 12h2M16.5 12h2"/>
+      </svg>
+    </div>
+    <div class="brand">
+      <h1>경남 OTC 암기노트</h1>
+      <p>담당품목 35 · 의약품안전나라 허가정보</p>
+    </div>
+    <div class="topright">
+      <div class="stat">암기 <b id="knownCount">0</b>/35</div>
+      <button class="iconbtn" id="themeBtn" aria-label="다크 모드 전환">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ===== 1. 도감 ===== -->
+  <section class="view on" id="view-cards">
+    <div class="filters" id="filters"></div>
+    <div class="searchrow">
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+        <input id="searchInput" type="search" placeholder="품목명·성분명으로 찾기" autocomplete="off">
+      </label>
+      <span class="count" id="countText">35품목</span>
+    </div>
+    <div class="grid" id="cardGrid"></div>
+    <div class="src">
+      성분·함량·첨가제·효능은 식약처 <b>의약품안전나라</b> 허가정보 원문 (2026-12-07 조회)<br>
+      <a href="https://nedrug.mfds.go.kr/" target="_blank" rel="noreferrer">nedrug.mfds.go.kr</a>
+    </div>
+  </section>
+
+  <!-- ===== 2. 주성분 모두 고르기 ===== -->
+  <section class="view" id="view-ingr">
+    <div class="sechead">
+      <h2>주성분 모두 고르기</h2>
+      <span class="tip">복합제는 하나라도 빠지면 오답</span>
+    </div>
+    <div id="ingrHost"></div>
+  </section>
+
+  <!-- ===== 3. 효능·효과 4지선다 ===== -->
+  <section class="view" id="view-eff">
+    <div class="sechead">
+      <h2>성분 → 효능·효과</h2>
+      <span class="tip">성분 조합만 보고 고르기</span>
+    </div>
+    <div id="effHost"></div>
+  </section>
+
+  <!-- ===== 4. 잇기 ===== -->
+  <section class="view" id="view-match">
+    <div class="sechead">
+      <h2>맞는 것 잇기</h2>
+      <span class="tip">4쌍 · 왼쪽 → 오른쪽</span>
+    </div>
+    <div class="qcard">
+      <div class="qtag" id="matchTag">품목 ↔ 주성분</div>
+      <div class="qtitle">왼쪽과 오른쪽을 차례로 탭해 연결하세요</div>
+      <div class="qsub" id="matchSub">4쌍을 모두 맞히면 완성</div>
+      <div class="matchboard" id="matchBoard">
+        <svg id="matchSvg"></svg>
+        <div class="mcol" id="mLeft"></div>
+        <div class="mcol" id="mRight"></div>
+      </div>
+      <div class="win" id="matchWin"><b>4쌍 완성!</b><span id="matchWinSub">한 번 더 돌려볼까요</span></div>
+      <div class="mround">
+        <button class="btn ghost" id="matchReset">다시 잇기</button>
+        <button class="btn" id="matchNext">새 문제 4쌍</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 5. 첨가제 & 오답노트 ===== -->
+  <section class="view" id="view-note">
+    <div class="seg" id="seg">
+      <button data-t="add" class="on">첨가제 역할 퀴즈</button>
+      <button data-t="wrong">오답노트 <span id="wrongBadge"></span></button>
+    </div>
+    <div id="addHost"></div>
+    <div id="wrongHost" style="display:none"></div>
+  </section>
+
+</main>
+
+<nav class="tabbar">
+  <div class="tabbar-in">
+    <button class="tab on" data-tab="cards">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 015.5 4H10l2 2h6.5A1.5 1.5 0 0120 7.5v11A1.5 1.5 0 0118.5 20h-13A1.5 1.5 0 014 18.5z"/><path d="M8 11h8M8 15h5"/></svg>
+      <span>도감</span><i class="dot"></i>
+    </button>
+    <button class="tab" data-tab="ingr">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M7.8 12.2l2.6 2.6 5.6-5.6"/></svg>
+      <span>성분</span><i class="dot"></i>
+    </button>
+    <button class="tab" data-tab="eff">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>
+      <span>효능</span><i class="dot"></i>
+    </button>
+    <button class="tab" data-tab="match">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 14.5l5-5"/><path d="M7.5 17.5l-1 1a3.5 3.5 0 01-5-5l3-3a3.5 3.5 0 015 0"/><path d="M16.5 6.5l1-1a3.5 3.5 0 015 5l-3 3a3.5 3.5 0 01-5 0"/></svg>
+      <span>잇기</span><i class="dot"></i>
+    </button>
+    <button class="tab" data-tab="note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h14v11l-4.5 4.5H5z"/><path d="M14.5 20v-4.5H19M8.5 9h7M8.5 12.5h4"/></svg>
+      <span>노트</span><i class="dot"></i>
+    </button>
+  </div>
+</nav>
+
+<script type="application/json" id="data">
+{
+ "meta": {
+  "source": "의약품안전나라(nedrug.mfds.go.kr) 의약품 등 제품정보",
+  "collectedAt": "2026-12-07",
+  "note": "주성분·함량·첨가제·효능효과는 식약처 허가정보 원문, 성분/첨가제 역할 설명은 학습용 정리"
+ },
+ "categories": [
+  {
+   "id": "pm",
+   "name": "피엠 · 백선치료제",
+   "short": "피엠"
+  },
+  {
+   "id": "patch",
+   "name": "첩부제 · 소염진통",
+   "short": "첩부제"
+  },
+  {
+   "id": "cold",
+   "name": "감기약",
+   "short": "감기약"
+  },
+  {
+   "id": "vitamin",
+   "name": "파워비 · 종합비타민",
+   "short": "파워비"
+  },
+  {
+   "id": "topical",
+   "name": "외용제",
+   "short": "외용제"
+  },
+  {
+   "id": "digest",
+   "name": "소화&순환",
+   "short": "소화·순환"
+  }
+ ],
+ "drugs": [
+  {
+   "id": "pm-trifle",
+   "name": "피엠트리플크림",
+   "officialName": "피엠트리플크림",
+   "itemSeq": "201307715",
+   "code": "PTC021",
+   "spec": "20g",
+   "form": "크림",
+   "category": "pm",
+   "efficacy": "피부사상균(곰팡이) 감염증 — 무좀, 완선(사타구니백선), 백선",
+   "efficacyFull": "피부사상균에 의한 피부진균(곰팡이)감염증 : 무좀, 완선(사타구니백선), 백선",
+   "usage": "1일 1회, 적당량을 환부(질환 부위)에 도포한다(바른다).",
+   "key": "항진균(테르비나핀)+각질연화(우레아)+가려움·염증(크로타미톤·멘톨·에녹솔론) 5종 복합 크림",
+   "ingredients": [
+    {
+     "name": "테르비나핀염산염",
+     "amount": "10",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "항진균제(알릴아민계)",
+     "eff": "스쿠알렌 에폭시다제를 막아 피부사상균 사멸"
+    },
+    {
+     "name": "우레아",
+     "amount": "50",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "각질연화·보습제",
+     "eff": "각질을 부드럽게 하고 수분을 유지"
+    },
+    {
+     "name": "크로타미톤",
+     "amount": "50",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "항소양제",
+     "eff": "가려움증을 완화"
+    },
+    {
+     "name": "L-멘톨",
+     "amount": "20",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "청량·국소자극제",
+     "eff": "피부·점막에 청량감을 주고 가려움·통증을 완화"
+    },
+    {
+     "name": "에녹솔론",
+     "amount": "5",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "스테로이드(약한 강도)",
+     "eff": "국소 염증·가려움 억제"
+    }
+   ],
+   "additives": [
+    {
+     "name": "벤질알코올",
+     "role": "보존제",
+     "detail": "미생물 증식을 막고 향을 더함"
+    },
+    {
+     "name": "메틸파라벤",
+     "role": "보존제",
+     "detail": "미생물 증식을 막아 제품 변질 방지"
+    },
+    {
+     "name": "소르비탄모노스테아레이트",
+     "role": "유화제",
+     "detail": "유화액을 안정하게 유지"
+    },
+    {
+     "name": "카보머980",
+     "role": "점증제",
+     "detail": "겔을 만드는 대표 점증제"
+    },
+    {
+     "name": "농글리세린",
+     "role": "습윤제",
+     "detail": "보습과 점도 조절(가소제)"
+    },
+    {
+     "name": "폴리소르베이트60",
+     "role": "유화제",
+     "detail": "물과 기름을 섞어 안정한 유화액을 만듦"
+    },
+    {
+     "name": "프로필파라벤",
+     "role": "보존제",
+     "detail": "미생물 증식을 막아 제품 변질 방지"
+    },
+    {
+     "name": "트롤아민",
+     "role": "pH조절제",
+     "detail": "카보머를 중화해 겔을 만들고 pH 조절"
+    },
+    {
+     "name": "프로필렌글리콜",
+     "role": "용제",
+     "detail": "약물을 녹이고 촉촉함을 유지(습윤·가소)"
+    },
+    {
+     "name": "경질유동파라핀",
+     "role": "유상기제",
+     "detail": "크림·연고의 기름 성분 기제"
+    },
+    {
+     "name": "정제수",
+     "role": "용제",
+     "detail": "성분을 녹이거나 부피를 맞추는 물"
+    },
+    {
+     "name": "세탄올",
+     "role": "유화안정제",
+     "detail": "고급알코올로 유화를 안정화"
+    }
+   ]
+  },
+  {
+   "id": "pm-naillac",
+   "name": "피엠네일라카",
+   "officialName": "피엠네일라카(시클로피록스)",
+   "itemSeq": "201500860",
+   "code": "PNS006",
+   "spec": "6mL",
+   "form": "네일라카",
+   "category": "pm",
+   "efficacy": "손·발톱무좀(조갑진균증) — 발라서 막을 만드는 도포형 네일라카",
+   "efficacyFull": "조갑진균증 (손, 발톱무좀)",
+   "usage": "손발을 씻고 건조시킨 후 하루에 한번 얇은 막이 형성되도록 환부(질환부위)에 바른다. 손발톱전체와 손발톱 주위 5mm의 피부, 가능하면 손발톱끝의 아래부분에 바른다. 30초 정도 건조 시킨 후 적어도 6시간 동안은 씻지 않아야 하므로 취침 전에 바르도록 한다. 이 약은 유기용매나 긁어내지 않고 물로도 충분히 제거된다. 만약 의도치 않게 물에 씻었다면 이 약을 다시 바른다.\n정기적으로 자라난 손발톱끝 부분과 환부(질환부위)는 가위나 손톱깎이 등으로 잘라준다. 적용기간은 완전한 미생물학적 그리고 임상적 치료가 되고, 건강한 손발톱이 자랄 때까지 지속해야 하는데 일반적으로, 손톱의 경우는 대략 6개월 발톱의 경우는 9~12개월이 예상된다. 만약 효과가 없거나 환부(질환부위)가 광범위할 경우 의사와 상담하도록 한다. 남아 있는 활성성분이 배양결과에 영향을 주는 것을 피하기 위해 배양검사는 치료가 끝난 후 4주 후에 한다.",
+   "key": "시클로피록스 8% — 손톱 6개월·발톱 9~12개월 도포",
+   "ingredients": [
+    {
+     "name": "시클로피록스",
+     "amount": "80",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "항진균제(국소, 하이드록시피리돈계)",
+     "eff": "진균 세포막 합성을 막아 손·발톱무좀 치료"
+    }
+   ],
+   "additives": [
+    {
+     "name": "아크릴레이트/옥틸아크릴아미드 공중합체",
+     "role": "피막형성제",
+     "detail": "손톱에 얇은 막을 남기는 피막 고분자"
+    },
+    {
+     "name": "에탄올(95)",
+     "role": "용제",
+     "detail": "휘발성 용매 - 빨리 마르고 청량감"
+    },
+    {
+     "name": "시트르산",
+     "role": "pH조절제",
+     "detail": "산성으로 기울여 성분을 안정화"
+    },
+    {
+     "name": "우레아",
+     "role": "각질연화제",
+     "detail": "각질을 부드럽게 해 약물 침투를 도움"
+    },
+    {
+     "name": "히드록시프로필셀룰로오스",
+     "role": "결합제",
+     "detail": "가루를 뭉치게 하고 피막·점도를 만듦"
+    },
+    {
+     "name": "세토스테아릴알코올",
+     "role": "유화안정제",
+     "detail": "고급알코올로 유화를 안정화하고 광택을 줌"
+    },
+    {
+     "name": "에틸아세테이트",
+     "role": "용제",
+     "detail": "휘발성 용매 - 피막을 빨리 마르게 함"
+    },
+    {
+     "name": "정제수",
+     "role": "용제",
+     "detail": "성분을 녹이거나 부피를 맞추는 물"
+    }
+   ]
+  },
+  {
+   "id": "pm-maxnaillac",
+   "name": "피엠맥스네일라카",
+   "officialName": "피엠맥스네일라카(테르비나핀염산염)",
+   "itemSeq": "202503374",
+   "code": "PNE006",
+   "spec": "6mL/병 × 2개입",
+   "form": "네일라카",
+   "category": "pm",
+   "efficacy": "손·발톱무좀(조갑진균증) — 테르비나핀 네일라카",
+   "efficacyFull": "조갑진균증(손, 발톱무좀)",
+   "usage": "처음 4주간은 1일 1회, 그 이후는 주 1회 적용합니다.\n치료 기간은 손·발톱이 재생되고, 감염부위가 완전히 치유되어 건강한 손발톱이 자랄 때까지 중단없이 지속해야 하는데, 일반적으로 대략 손톱은 6개월 정도, 발톱은 9~12개월 정도 예상됩니다.\n치료기간이 끝난 후 국소 치료에 대한 부적절한 반응이 있는 경우 또는 하나 이상의 손발톱 기질(손발톱 아래 조직) 침범을 포함한 심각한 손발톱 감염이 나타난 경우에는 추가적인 경구(먹는 약) 치료가 필요할 수 있으므로 의사와 상담하도록 합니다.\n손발톱에만 적용하며, 적용 전에 손발톱과 바로 인접한 피부에서 매니큐어나 기타 화장품을 제거해야 합니다. 적용 전에 바르는 부위를 깨끗이 씻고, 완전히 건조시킨 후 사용합니다.\n이 약을 질환 부위의 전체 표면과 손발톱으로부터 약 5mm 까지의 범위, 가능한 경우 손발톱 가장자리 아래 및 손발톱 아래 피부에까지 기구를 사용하여 얇게 바른 후 완전히 마를 때까지 30 초 정도 건조시킵니다.\n이 약을 적용 후 적어도 6 시간 동안 씻거나 젖어서는 안됩니다. 따라서 이 약은 저녁 취침 전, 샤워나 목욕 후에 바르기를 권장하고 그 시간이 지나면 정상적인 위생 관리가 가능합니다.\n이 약을 제거하고자 할 때에는 유기용매나 네일 파일과 같은 연마제로 제거할 필요가 없으며, 손발톱을 물로 조심스럽게 씻는 것으로 충분합니다.",
+   "key": "테르비나핀 78.22mg — 알릴아민계 항진균을 네일라카로",
+   "ingredients": [
+    {
+     "name": "테르비나핀염산염",
+     "amount": "88.00",
+     "unit": "밀리그램",
+     "note": "테르비나핀(으)로서 78.22 밀리그램",
+     "cls": "항진균제(알릴아민계)",
+     "eff": "스쿠알렌 에폭시다제를 막아 피부사상균 사멸"
+    }
+   ],
+   "additives": [
+    {
+     "name": "암모니오메타크릴레이트공중합체",
+     "role": "피막형성제",
+     "detail": "물에 녹는 네일라카 피막을 만듦"
+    },
+    {
+     "name": "정제수",
+     "role": "용제",
+     "detail": "성분을 녹이거나 부피를 맞추는 물"
+    },
+    {
+     "name": "에탄올(95)",
+     "role": "용제",
+     "detail": "휘발성 용매 - 빨리 마르고 청량감"
+    },
+    {
+     "name": "수산화나트륨",
+     "role": "pH조절제",
+     "detail": "알칼리로 기울여 점도·안정성 조절"
+    }
+   ]
+  },
+  {
+   "id": "pm-external",
+   "name": "피엠외용액",
+   "officialName": "피엠외용액",
+   "itemSeq": "201701906",
+   "code": "PMS071(70mL)·PMS051(50mL)",
+   "spec": "70mL / 50mL",
+   "form": "외용액(태극제약 위탁)",
+   "category": "pm",
+   "efficacy": "무좀, 완선(사타구니백선), 체부백선",
+   "efficacyFull": "무좀, 완선(사타구니백선), 체부백선",
+   "usage": "1일 1~수회(여러 차례) 적당량을 환부(질환 부위)에 바른다.",
+   "key": "에코나졸(항진균)+살리실산(각질)+리도카인·멘톨(진통·청량) 4성분",
+   "ingredients": [
+    {
+     "name": "에코나졸질산염",
+     "amount": "10",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "항진균제(이미다졸계)",
+     "eff": "진균 세포막 성분 합성을 막아 백선균 사멸"
+    },
+    {
+     "name": "살리실산",
+     "amount": "100",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "각질용해제",
+     "eff": "각질을 녹여 항진균제의 침투를 도움"
+    },
+    {
+     "name": "리도카인",
+     "amount": "20",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "국소마취제",
+     "eff": "국소 통증·가려움 완화"
+    },
+    {
+     "name": "L-멘톨",
+     "amount": "20",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "청량·국소자극제",
+     "eff": "피부·점막에 청량감을 주고 가려움·통증을 완화"
+    }
+   ],
+   "additives": [
+    {
+     "name": "적색 40호",
+     "role": "착색제",
+     "detail": "제품을 붉게 물들이는 색소"
+    },
+    {
+     "name": "에탄올(95)",
+     "role": "용제",
+     "detail": "휘발성 용매 - 빨리 마르고 청량감"
+    },
+    {
+     "name": "이소프로필미리스테이트",
+     "role": "용제",
+     "detail": "피부에 잘 스며드는 유상 용매"
+    },
+    {
+     "name": "폴리에틸렌글리콜400",
+     "role": "용제",
+     "detail": "약물을 녹이는 액상 용매(가소제)"
+    }
+   ]
+  },
+  {
+   "id": "pm-jolcue",
+   "name": "피엠졸큐액",
+   "officialName": "피엠졸큐액",
+   "itemSeq": "199701565",
+   "code": "PMQ045",
+   "spec": "45mL",
+   "form": "외용액(태극제약 위탁)",
+   "category": "pm",
+   "efficacy": "무좀, 완선(사타구니백선), 체부백선",
+   "efficacyFull": "무좀, 완선(사타구니백선), 체부백선",
+   "usage": "1일 2～3회 적당량을 환부(질환 부위)에 바른다.",
+   "key": "클로트리마졸(항진균)+크로타미톤(가려움)+리도카인·멘톨",
+   "ingredients": [
+    {
+     "name": "클로트리마졸",
+     "amount": "1",
+     "unit": "그램",
+     "note": "",
+     "cls": "항진균제(이미다졸계)",
+     "eff": "진균 세포막 성분 합성을 막아 백선균 사멸"
+    },
+    {
+     "name": "크로타미톤",
+     "amount": "5",
+     "unit": "그램",
+     "note": "",
+     "cls": "항소양제",
+     "eff": "가려움증을 완화"
+    },
+    {
+     "name": "리도카인",
+     "amount": "2",
+     "unit": "그램",
+     "note": "",
+     "cls": "국소마취제",
+     "eff": "국소 통증·가려움 완화"
+    },
+    {
+     "name": "L-멘톨",
+     "amount": "1",
+     "unit": "그램",
+     "note": "",
+     "cls": "청량·국소자극제",
+     "eff": "피부·점막에 청량감을 주고 가려움·통증을 완화"
+    }
+   ],
+   "additives": [
+    {
+     "name": "에탄올(95)",
+     "role": "용제",
+     "detail": "휘발성 용매 - 빨리 마르고 청량감"
+    },
+    {
+     "name": "미리스트산이소프로필",
+     "role": "용제",
+     "detail": "피부에 잘 스며드는 유상 용매"
+    }
+   ]
+  },
+  {
+   "id": "pm-cool",
+   "name": "피엠쿨에어로솔",
+   "officialName": "피엠쿨에어로솔",
+   "itemSeq": "201801921",
+   "code": "PMA060",
+   "spec": "60g",
+   "form": "에어로졸",
+   "category": "pm",
+   "efficacy": "무좀, 완선(사타구니백선), 백선 — 뿌려 쓰는 분사형",
+   "efficacyFull": "무좀, 완선(사타구니백선), 백선",
+   "usage": "적용 전에 환부(질환부위)를 깨끗이 씻고, 완전히 건조시킨 후 1일 1회 적당량 뿌린다.",
+   "key": "테르비나핀+리도카인+디펜히드라민+에녹솔론 — 손 안 대고 뿌리는 타입",
+   "ingredients": [
+    {
+     "name": "테르비나핀염산염",
+     "amount": "0.4",
+     "unit": "그램",
+     "note": "",
+     "cls": "항진균제(알릴아민계)",
+     "eff": "스쿠알렌 에폭시다제를 막아 피부사상균 사멸"
+    },
+    {
+     "name": "리도카인",
+     "amount": "0.8",
+     "unit": "그램",
+     "note": "",
+     "cls": "국소마취제",
+     "eff": "국소 통증·가려움 완화"
+    },
+    {
+     "name": "디펜히드라민",
+     "amount": "0.4",
+     "unit": "그램",
+     "note": "",
+     "cls": "항히스타민제",
+     "eff": "가려움·알레르기 반응 억제"
+    },
+    {
+     "name": "에녹솔론",
+     "amount": "0.04",
+     "unit": "그램",
+     "note": "",
+     "cls": "스테로이드(약한 강도)",
+     "eff": "국소 염증·가려움 억제"
+    }
+   ],
+   "additives": [
+    {
+     "name": "에탄올(99.5)",
+     "role": "용제",
+     "detail": "휘발성 용매 - 빨리 마르고 청량감"
+    },
+    {
+     "name": "디이소프로판올아민",
+     "role": "pH조절제",
+     "detail": "에어로졸 원액을 중화해 피막 형성을 도움"
+    },
+    {
+     "name": "부틸히드록시톨루엔",
+     "role": "산화방지제",
+     "detail": "기름 성분의 산패를 막는 항산화제"
+    },
+    {
+     "name": "액화석유가스",
+     "role": "추진제",
+     "detail": "에어로졸을 뿜어내는 압축 가스"
+    },
+    {
+     "name": "시트르산수화물",
+     "role": "pH조절제",
+     "detail": "산성으로 기울여 성분을 안정화"
+    }
+   ]
+  },
+  {
+   "id": "pt-plaster40",
+   "name": "파워스탑플라스타40밀리그램",
+   "officialName": "파워스탑플라스타40밀리그램(플루르비프로펜)",
+   "itemSeq": "202500784",
+   "code": "PWE401·PWE040",
+   "spec": "10매/포(소매) · 5매/포(도매)",
+   "form": "플라스타(첩부제)",
+   "category": "patch",
+   "efficacy": "관절·근육 통증과 염증 — 퇴행성관절염, 어깨관절주위염, 건염, 테니스엘보, 근육통, 외상 후 부기·통증",
+   "efficacyFull": "다음 질환 및 증상의 진통, 소염(항염):\n퇴행성관절염(골관절염), 어깨관절주위염, 건(힘줄)ᆞ건초염(힘줄윤활막염), 상완골(위팔뼈)상과염 (테니스엘보우 등), 근육통, 외상(상처)후의 종창(부기)ᆞ동통(통증)",
+   "usage": "약면의 박리지를 떼어낸 후 1일 2회 환부(질환 부위)에 부착한다.",
+   "key": "플루르비프로펜 40mg — 파워스탑 라인 중 고용량 낱장형",
+   "ingredients": [
+    {
+     "name": "플루르비프로펜",
+     "amount": "40.00",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "NSAIDs(프로피온산계)",
+     "eff": "프로스타글란딘 합성을 막아 소염·진통"
+    }
+   ],
+   "additives": [
+    {
+     "name": "아크릴레이트·비닐아세테이트점착용액",
+     "role": "점착제",
+     "detail": "첩부제가 피부에 붙는 점착층"
+    },
+    {
+     "name": "소르비탄올레에이트",
+     "role": "유화제",
+     "detail": "첩부제 점착제의 유화·가소 성분"
+    },
+    {
+     "name": "폴리에틸렌테레프탈레이트세파레이터",
+     "role": "지지체",
+     "detail": "약물층을 지지·분리하는 PET 필름"
+    },
+    {
+     "name": "카프릴로카프로일폴리옥시글리세리드",
+     "role": "가용화제",
+     "detail": "약물을 점착층에 고르게 녹이는 계면활성제"
+    },
+    {
+     "name": "L-멘톨",
+     "role": "청량제",
+     "detail": "시원한 감각을 주는 청량·착향 성분"
+    },
+    {
+     "name": "린트포",
+     "role": "지지체",
+     "detail": "코인형 첩부제의 섬유 받침"
+    },
+    {
+     "name": "히드록시프로필셀룰로오스",
+     "role": "결합제",
+     "detail": "가루를 뭉치게 하고 피막·점도를 만듦"
+    },
+    {
+     "name": "알루미늄아세틸아세토네이트 액",
+     "role": "가교제",
+     "detail": "점착층을 단단하게 묶는 알루미늄 가교제"
+    }
+   ]
+  },
+  {
+   "id": "pt-plus",
+   "name": "파워스탑플러스카타플라스마",
+   "officialName": "파워스탑플러스카타플라스마(플루르비프로펜)",
+   "itemSeq": "200903840",
+   "code": "PPC006",
+   "spec": "6매",
+   "form": "카타플라스마(냉습포)",
+   "category": "patch",
+   "efficacy": "관절·근육 통증과 염증 — 퇴행성관절염, 어깨관절주위염, 건·건초염, 테니스엘보, 근육통, 외상 후 종창·동통",
+   "efficacyFull": "다음 질환 및 증상의 진통 ㆍ 소염(항염)\n: 퇴행성관절염(골관절염), 어깨관절주위염, 건(힘줄) ㆍ 건초염(힘줄윤활막염), 상완골(위팔뼈)상과염(테니스 엘보우 등), 근육통, 외상(상처)후의 종창(부기) ㆍ 동통(통증)",
+   "usage": "약면의 박리지를 떼어낸 후 1일 2회 환부에 부착한다.",
+   "key": "플루르비프로펜 33mg — 물기 있는 냉습포 카타플라스마",
+   "ingredients": [
+    {
+     "name": "플루르비프로펜",
+     "amount": "33",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "NSAIDs(프로피온산계)",
+     "eff": "프로스타글란딘 합성을 막아 소염·진통"
+    }
+   ],
+   "additives": [
+    {
+     "name": "프로필렌글리콜",
+     "role": "용제",
+     "detail": "약물을 녹이고 촉촉함을 유지(습윤·가소)"
+    },
+    {
+     "name": "L-멘톨",
+     "role": "청량제",
+     "detail": "시원한 감각을 주는 청량·착향 성분"
+    },
+    {
+     "name": "에데트산나트륨수화물",
+     "role": "안정화제",
+     "detail": "금속 이온을 붙잡아 변색·산패를 막음"
+    },
+    {
+     "name": "농글리세린",
+     "role": "습윤제",
+     "detail": "보습과 점도 조절(가소제)"
+    },
+    {
+     "name": "타르타르산",
+     "role": "pH조절제",
+     "detail": "산성화로 가교 반응을 돕고 안정화"
+    },
+    {
+     "name": "젤라틴",
+     "role": "캡슐 기제",
+     "detail": "연질캡슐의 껍질을 만드는 기제"
+    },
+    {
+     "name": "폴리에틸렌테레프탈레이트세파레이터",
+     "role": "지지체",
+     "detail": "약물층을 지지·분리하는 PET 필름"
+    },
+    {
+     "name": "프로필파라벤",
+     "role": "보존제",
+     "detail": "미생물 증식을 막아 제품 변질 방지"
+    },
+    {
+     "name": "카올린",
+     "role": "희석제",
+     "detail": "카타플라스마의 증량·흡착 부형제"
+    },
+    {
+     "name": "정제수",
+     "role": "용제",
+     "detail": "성분을 녹이거나 부피를 맞추는 물"
+    },
+    {
+     "name": "밀착포용부직포",
+     "role": "지지체",
+     "detail": "카타플라스마용 부직포 받침"
+    },
+    {
+     "name": "밀착포용고무계점착제",
+     "role": "점착제",
+     "detail": "밀착포가 피부에 붙도록 하는 고무계 점착제"
+    },
+    {
+     "name": "산화티탄",
+     "role": "차광제",
+     "detail": "빛을 막고 하얀 색을 내는 안료"
+    },
+    {
+     "name": "메틸파라벤",
+     "role": "보존제",
+     "detail": "미생물 증식을 막아 제품 변질 방지"
+    },
+    {
+     "name": "페릭옥사이드",
+     "role": "착색제",
+     "detail": "산화철 계열 적갈색 안료"
+    },
+    {
+     "name": "프로필렌글리콜모노카프릴레이트",
+     "role": "보존제",
+     "detail": "항균 보조 - 파라벤 대체 방부 성분"
+    },
+    {
+     "name": "폴리아크릴산나트륨",
+     "role": "점증제",
+     "detail": "물을 흡수해 겔을 만드는 고분자"
+    },
+    {
+     "name": "디히드록시알루미늄아미노아세테이트수화물",
+     "role": "가교제",
+     "detail": "알루미늄 이온으로 점착층을 가교"
+    },
+    {
+     "name": "카르복시메틸셀룰로오스나트륨",
+     "role": "점증제",
+     "detail": "점도를 높여 현탁·도포성을 좋게 함"
+    },
+    {
+     "name": "부직포",
+     "role": "지지체",
+     "detail": "첩부제의 받침 천(부직포)"
+    },
+    {
+     "name": "폴리아크릴산 액",
+     "role": "점증제",
+     "detail": "점착층의 점도·점착력을 조절"
+    },
+    {
+     "name": "부틸히드록시톨루엔",
+     "role": "산화방지제",
+     "detail": "기름 성분의 산패를 막는 항산화제"
+    },
+    {
+     "name": "소르비탄올레에이트",
+     "role": "유화제",
+     "detail": "첩부제 점착제의 유화·가소 성분"
+    }
+   ]
+  },
+  {
+   "id": "pt-skinny",
+   "name": "파워스탑스키니플라스타",
+   "officialName": "파워스탑스키니플라스타(케토프로펜)",
+   "itemSeq": "201804892",
+   "code": "PKP040",
+   "spec": "10매 × 4EA",
+   "form": "플라스타(첩부제)",
+   "category": "patch",
+   "efficacy": "관절·근육 통증과 염증 — 골관절염, 어깨관절주위염, 건염·건초염, 건주위염, 테니스엘보, 근육통, 외상 후 종창·동통",
+   "efficacyFull": "다음 질환 및 증상의 진통 ㆍ 소염(항염)\n1) 퇴행성관절염(골(뼈)관절염)\n2) 어깨관절주위염\n3) 건염(힘줄염) ㆍ 건초염(힘줄윤활막염)\n4) 건(힘줄)주위염\n5) 상완골(위팔뼈)상과염(테니스 엘보우 등)\n6) 근육통\n7) 외상후의 종창 ㆍ 동통(상처후의 부기 ㆍ 통증)",
+   "usage": "약면의 박리지를 떼어낸 후 환부(질환부위)에 1일 1회 부착한다.",
+   "key": "케토프로펜 30mg — 얇고 잘 붙는 스키니 타입",
+   "ingredients": [
+    {
+     "name": "케토프로펜",
+     "amount": "30",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "NSAIDs(프로피온산계)",
+     "eff": "프로스타글란딘 합성을 막아 소염·진통"
+    }
+   ],
+   "additives": [
+    {
+     "name": "부직포",
+     "role": "지지체",
+     "detail": "첩부제의 받침 천(부직포)"
+    },
+    {
+     "name": "소르비탄올레에이트",
+     "role": "유화제",
+     "detail": "첩부제 점착제의 유화·가소 성분"
+    },
+    {
+     "name": "아크릴계점착용액",
+     "role": "점착제",
+     "detail": "피부에 붙는 아크릴 점착층"
+    },
+    {
+     "name": "고무계점착용액",
+     "role": "점착제",
+     "detail": "피부에 붙는 고무계 점착층"
+    },
+    {
+     "name": "실리코나이즈드폴리에스테르필름",
+     "role": "지지체",
+     "detail": "벗겨 쓰는 이형(박리) 필름"
+    },
+    {
+     "name": "L-멘톨",
+     "role": "청량제",
+     "detail": "시원한 감각을 주는 청량·착향 성분"
+    }
+   ]
+  },
+  {
+   "id": "pt-hanbang",
+   "name": "파워스탑한방핫카타플라스마",
+   "officialName": "파워스탑한방핫카타플라스마",
+   "itemSeq": "202001867",
+   "code": "PHC006",
+   "spec": "6매/포",
+   "form": "카타플라스마(온감)",
+   "category": "patch",
+   "efficacy": "삠, 타박상, 근육통, 골절통, 관절통, 요통, 어깨결림, 동창 — 진통·소염",
+   "efficacyFull": "다음 증상의 진통ㆍ소염(항염) : 삠, 타박상, 근육통, 골(뼈)절통, 관절통, 요(허리)통, 어깨결림, 동창(언 상처)",
+   "usage": "1일 1~2회 1회 1매씩 환부에 붙인다.",
+   "key": "황백·치자·산초 생약 + 살리실산글리콜·멘톨·캄파 — 한방 온감 카타플라스마",
+   "ingredients": [
+    {
+     "name": "황백 연조엑스(3.3→1)",
+     "amount": "67.2",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "한약(黃柏) 연조엑스",
+     "eff": "소염·수렴, 국소 진정"
+    },
+    {
+     "name": "치자 연조엑스(3.0→1)",
+     "amount": "31.68",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "한약(梔子) 연조엑스",
+     "eff": "청열·소염, 국소 진통 보조"
+    },
+    {
+     "name": "산초30%에탄올 연조엑스(3.3→1)",
+     "amount": "28.8",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "한약(山椒) 연조엑스",
+     "eff": "온감 자극으로 혈행 촉진·진통"
+    },
+    {
+     "name": "살리실산글리콜",
+     "amount": "192",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "살리실산 유도체",
+     "eff": "진통·소염, 각질연화"
+    },
+    {
+     "name": "l-멘톨",
+     "amount": "96",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "청량·국소자극제",
+     "eff": "피부·점막에 청량감을 주고 가려움·통증을 완화"
+    },
+    {
+     "name": "d-캄파",
+     "amount": "48",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "국소자극제",
+     "eff": "피부를 자극해 혈행을 촉진하고 진통을 보조"
+    },
+    {
+     "name": "토코페롤아세테이트",
+     "amount": "28.8",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "비타민E",
+     "eff": "항산화, 말초혈행 개선"
+    },
+    {
+     "name": "글리시리진산",
+     "amount": "2.88",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "감초 유래 성분",
+     "eff": "항염·진해, 위점막 보호"
+    }
+   ],
+   "additives": [
+    {
+     "name": "폴리에틸렌테레프탈레이트세파레이터",
+     "role": "지지체",
+     "detail": "약물층을 지지·분리하는 PET 필름"
+    },
+    {
+     "name": "프로필파라벤",
+     "role": "보존제",
+     "detail": "미생물 증식을 막아 제품 변질 방지"
+    },
+    {
+     "name": "디히드록시알루미늄아미노아세테이트수화물",
+     "role": "가교제",
+     "detail": "알루미늄 이온으로 점착층을 가교"
+    },
+    {
+     "name": "타르타르산",
+     "role": "pH조절제",
+     "detail": "산성화로 가교 반응을 돕고 안정화"
+    },
+    {
+     "name": "메틸파라벤",
+     "role": "보존제",
+     "detail": "미생물 증식을 막아 제품 변질 방지"
+    },
+    {
+     "name": "건조수산화알루미늄 겔",
+     "role": "가교제",
+     "detail": "알루미늄 이온 공급으로 겔을 단단하게"
+    },
+    {
+     "name": "에데트산나트륨수화물",
+     "role": "안정화제",
+     "detail": "금속 이온을 붙잡아 변색·산패를 막음"
+    },
+    {
+     "name": "부직포",
+     "role": "지지체",
+     "detail": "첩부제의 받침 천(부직포)"
+    },
+    {
+     "name": "폴리소르베이트80",
+     "role": "가용화제",
+     "detail": "기름 성분을 물에 고루 풀어주는 계면활성제"
+    },
+    {
+     "name": "농글리세린",
+     "role": "습윤제",
+     "detail": "보습과 점도 조절(가소제)"
+    },
+    {
+     "name": "부틸히드록시톨루엔",
+     "role": "산화방지제",
+     "detail": "기름 성분의 산패를 막는 항산화제"
+    },
+    {
+     "name": "밀착포",
+     "role": "지지체",
+     "detail": "카타플라스마의 밀착 받침포"
+    },
+    {
+     "name": "정제수",
+     "role": "용제",
+     "detail": "성분을 녹이거나 부피를 맞추는 물"
+    },
+    {
+     "name": "카올린",
+     "role": "희석제",
+     "detail": "카타플라스마의 증량·흡착 부형제"
+    },
+    {
+     "name": "젤라틴",
+     "role": "캡슐 기제",
+     "detail": "연질캡슐의 껍질을 만드는 기제"
+    },
+    {
+     "name": "니카졸TS-620",
+     "role": "보존제",
+     "detail": "카타플라스마 겔의 항균 방부제"
+    },
+    {
+     "name": "폴리아크릴산나트륨",
+     "role": "점증제",
+     "detail": "물을 흡수해 겔을 만드는 고분자"
+    },
+    {
+     "name": "카르복시메틸셀룰로오스나트륨",
+     "role": "점증제",
+     "detail": "점도를 높여 현탁·도포성을 좋게 함"
+    },
+    {
+     "name": "소르비탄세스퀴올레에이트",
+     "role": "유화제",
+     "detail": "카타플라스마 겔의 유화 안정제"
+    }
+   ]
+  },
+  {
+   "id": "pt-trast",
+   "name": "트라스트코인플라스타",
+   "officialName": "트라스트코인플라스타",
+   "itemSeq": "202502322",
+   "code": "(신제품)",
+   "spec": "—",
+   "form": "코인형 플라스타",
+   "category": "patch",
+   "efficacy": "어깨결림, 허리 통증, 타박상, 삠, 관절통, 근육통, 언 상처, 골절통 — 진통·소염",
+   "efficacyFull": "다음 증상의 진통 소염 : 어깨 결림, 허리 통증, 타박상, 삠, 관절통, 근육통, 언 상처, 골절통",
+   "usage": "1일 1 ~ 수매를 환부에 적당히 붙인다.",
+   "key": "캄파·멘톨·박하유·살리실산메틸·티몰·노닐산바닐릴아미드 — 동전형 6성분",
+   "ingredients": [
+    {
+     "name": "dl-캄파",
+     "amount": "2.321",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "국소자극제",
+     "eff": "피부를 자극해 혈행을 촉진하고 진통을 보조"
+    },
+    {
+     "name": "l-멘톨",
+     "amount": "2.999",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "청량·국소자극제",
+     "eff": "피부·점막에 청량감을 주고 가려움·통증을 완화"
+    },
+    {
+     "name": "박하유",
+     "amount": "0.326",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "정유(청량·자극)",
+     "eff": "청량감을 주고 혈행 촉진·진통 보조"
+    },
+    {
+     "name": "살리실산메틸",
+     "amount": "6.625",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "국소 진통·소염제",
+     "eff": "국소 혈행 촉진, 진통·소염"
+    },
+    {
+     "name": "티몰",
+     "amount": "0.043",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "국소 항균·청량 성분",
+     "eff": "국소 항균과 청량 작용"
+    },
+    {
+     "name": "노닐산바닐릴아미드",
+     "amount": "0.025",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "온감 자극제",
+     "eff": "피부 온감 자극으로 혈행 촉진·진통 보조"
+    }
+   ],
+   "additives": [
+    {
+     "name": "포비돈",
+     "role": "결합제",
+     "detail": "과립을 뭉치게 하고 액에서는 가용화·현탁을 도움"
+    },
+    {
+     "name": "린트포",
+     "role": "지지체",
+     "detail": "코인형 첩부제의 섬유 받침"
+    },
+    {
+     "name": "아크릴레이트/비닐아세테이트점착용액",
+     "role": "점착제",
+     "detail": "첩부제가 피부에 붙는 점착층"
+    },
+    {
+     "name": "폴리에틸렌테레프탈레이트세파레이터",
+     "role": "지지체",
+     "detail": "약물층을 지지·분리하는 PET 필름"
+    },
+    {
+     "name": "알루미늄아세틸아세토네이트용액",
+     "role": "가교제",
+     "detail": "점착층을 단단하게 묶는 알루미늄 가교제"
+    }
+   ]
+  },
+  {
+   "id": "cd-cough",
+   "name": "세다큐업코프연질캡슐",
+   "officialName": "세다큐업코프연질캡슐",
+   "itemSeq": "202500586",
+   "code": "SUC001",
+   "spec": "1,130mg × 10캡슐/PTP",
+   "form": "연질캡슐",
+   "category": "cold",
+   "efficacy": "감기 제증상 완화 — 인후통, 기침, 가래, 오한, 발열, 두통, 관절통, 근육통",
+   "efficacyFull": "감기의 제증상(여러 증상)(콧물, 코막힘, 재채기, 인후(목구멍)통, 기침, 가래, 오한(춥고 떨리는 증상), 발열, 두통, 관절통, 근육통)의 완화",
+   "usage": "만 8세 이상~ 만 15세 미만: 1일 3회, 1회 1캡슐 식후 30분에 복용\n만 15세 이상 및 성인: 1일 3회, 1회 2캡슐 식후 30분에 복용",
+   "key": "기침·가래 특화 — 구아이페네신 41.66mg + 노스카핀(중추성 진해)",
+   "ingredients": [
+    {
+     "name": "아세트아미노펜",
+     "amount": "200.000",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "해열진통제",
+     "eff": "해열, 두통·몸살 통증 완화"
+    },
+    {
+     "name": "구아이페네신",
+     "amount": "41.660",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "거담제",
+     "eff": "가래를 묽게 해 배출을 촉진"
+    },
+    {
+     "name": "덱스트로메토르판브롬화수소산염수화물",
+     "amount": "8.000",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "진해제(중추성)",
+     "eff": "기침 중추를 억제해 마른기침 완화"
+    },
+    {
+     "name": "노스카핀염산염수화물",
+     "amount": "5.340",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "진해제(비마약성)",
+     "eff": "기침 중추를 억제해 마른기침 완화"
+    },
+    {
+     "name": "트리프롤리딘염산염수화물",
+     "amount": "0.660",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "항히스타민제(2세대)",
+     "eff": "콧물·재채기 등 알레르기 증상 억제"
+    }
+   ],
+   "additives": [
+    {
+     "name": "프로필렌글리콜",
+     "role": "용제",
+     "detail": "약물을 녹이고 촉촉함을 유지(습윤·가소)"
+    },
+    {
+     "name": "폴리에틸렌글리콜400",
+     "role": "용제",
+     "detail": "약물을 녹이는 액상 용매(가소제)"
+    },
+    {
+     "name": "포비돈",
+     "role": "결합제",
+     "detail": "과립을 뭉치게 하고 액에서는 가용화·현탁을 도움"
+    },
+    {
+     "name": "젤라틴",
+     "role": "캡슐 기제",
+     "detail": "연질캡슐의 껍질을 만드는 기제"
+    },
+    {
+     "name": "치자청색소",
+     "role": "착색제",
+     "detail": "천연 유래 청색 색소"
+    },
+    {
+     "name": "정제수",
+     "role": "용제",
+     "detail": "성분을 녹이거나 부피를 맞추는 물"
+    },
+    {
+     "name": "소르비톨스페셜글리세린블렌드",
+     "role": "캡슐 기제",
+     "detail": "연질캡슐 껍질의 가소제·감미 블렌드"
+    }
+   ]
+  },
+  {
+   "id": "cd-cold",
+   "name": "세다큐업콜드연질캡슐",
+   "officialName": "세다큐업콜드연질캡슐",
+   "itemSeq": "202500567",
+   "code": "SQC001",
+   "spec": "1,130mg × 10캡슐/PTP",
+   "form": "연질캡슐",
+   "category": "cold",
+   "efficacy": "감기 제증상 완화 — 콧물, 코막힘, 재채기, 인후통, 기침, 가래, 오한, 발열, 두통, 관절통, 근육통",
+   "efficacyFull": "감기의 제증상(여러 증상)(콧물, 코막힘, 재채기, 인후(목구멍)통, 기침, 가래, 오한(춥고 떨리는 증상), 발열, 두통, 관절통, 근육통)의 완화",
+   "usage": "만 8세 이상~ 만 15세 미만: 1일 3회, 1회 1캡슐 식후 30분에 복용\n만 15세 이상 및 성인: 1일 3회, 1회 2캡슐 식후 30분에 복용",
+   "key": "6성분 종합 — 코막힘(슈도에페드린)+기침(덱스트로메토르판)까지",
+   "ingredients": [
+    {
+     "name": "아세트아미노펜",
+     "amount": "200.000",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "해열진통제",
+     "eff": "해열, 두통·몸살 통증 완화"
+    },
+    {
+     "name": "구아이페네신",
+     "amount": "27.800",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "거담제",
+     "eff": "가래를 묽게 해 배출을 촉진"
+    },
+    {
+     "name": "슈도에페드린염산염",
+     "amount": "15.000",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "비충혈제거제",
+     "eff": "코점막 혈관을 수축시켜 코막힘 완화"
+    },
+    {
+     "name": "DL-메틸에페드린염산염",
+     "amount": "12.500",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "교감신경흥분제(비충혈제거)",
+     "eff": "코점막 혈관을 수축시켜 코막힘 완화"
+    },
+    {
+     "name": "덱스트로메토르판브롬화수소산염수화물",
+     "amount": "8.000",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "진해제(중추성)",
+     "eff": "기침 중추를 억제해 마른기침 완화"
+    },
+    {
+     "name": "트리프롤리딘염산염수화물",
+     "amount": "0.660",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "항히스타민제(2세대)",
+     "eff": "콧물·재채기 등 알레르기 증상 억제"
+    }
+   ],
+   "additives": [
+    {
+     "name": "젤라틴",
+     "role": "캡슐 기제",
+     "detail": "연질캡슐의 껍질을 만드는 기제"
+    },
+    {
+     "name": "정제수",
+     "role": "용제",
+     "detail": "성분을 녹이거나 부피를 맞추는 물"
+    },
+    {
+     "name": "락색소",
+     "role": "착색제",
+     "detail": "레이크 형태의 착색 안료"
+    },
+    {
+     "name": "소르비톨스페셜글리세린블렌드",
+     "role": "캡슐 기제",
+     "detail": "연질캡슐 껍질의 가소제·감미 블렌드"
+    },
+    {
+     "name": "프로필렌글리콜",
+     "role": "용제",
+     "detail": "약물을 녹이고 촉촉함을 유지(습윤·가소)"
+    },
+    {
+     "name": "폴리에틸렌글리콜400",
+     "role": "용제",
+     "detail": "약물을 녹이는 액상 용매(가소제)"
+    },
+    {
+     "name": "포비돈",
+     "role": "결합제",
+     "detail": "과립을 뭉치게 하고 액에서는 가용화·현탁을 도움"
+    }
+   ]
+  },
+  {
+   "id": "cd-nose",
+   "name": "세다큐업노즈연질캡슐",
+   "officialName": "세다큐업노즈연질캡슐",
+   "itemSeq": "202500808",
+   "code": "SOC001",
+   "spec": "1,130mg × 10캡슐/PTP",
+   "form": "연질캡슐",
+   "category": "cold",
+   "efficacy": "감기 제증상 완화 — 콧물, 코막힘, 재채기, 인후통, 기침, 가래, 발열, 두통 등",
+   "efficacyFull": "감기의 제증상(여러 증상)(콧물, 코막힘, 재채기, 인후(목구멍)통, 기침, 가래, 오한(춥고 떨리는 증상), 발열, 두통, 관절통, 근육통)의 완화",
+   "usage": "만 8세 이상~ 만 15세 미만: 1일 3회, 1회 1캡슐 식후 30분에 복용\n만 15세 이상 및 성인: 1일 3회, 1회 2캡슐 식후 30분에 복용",
+   "key": "코 증상 중심 — 슈도에페드린+DL-메틸에페드린, 구아이페네신 없음",
+   "ingredients": [
+    {
+     "name": "아세트아미노펜",
+     "amount": "200.000",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "해열진통제",
+     "eff": "해열, 두통·몸살 통증 완화"
+    },
+    {
+     "name": "슈도에페드린염산염",
+     "amount": "15.000",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "비충혈제거제",
+     "eff": "코점막 혈관을 수축시켜 코막힘 완화"
+    },
+    {
+     "name": "DL-메틸에페드린염산염",
+     "amount": "12.500",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "교감신경흥분제(비충혈제거)",
+     "eff": "코점막 혈관을 수축시켜 코막힘 완화"
+    },
+    {
+     "name": "덱스트로메토르판브롬화수소산염수화물",
+     "amount": "8.000",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "진해제(중추성)",
+     "eff": "기침 중추를 억제해 마른기침 완화"
+    },
+    {
+     "name": "트리프롤리딘염산염수화물",
+     "amount": "0.660",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "항히스타민제(2세대)",
+     "eff": "콧물·재채기 등 알레르기 증상 억제"
+    }
+   ],
+   "additives": [
+    {
+     "name": "프로필렌글리콜",
+     "role": "용제",
+     "detail": "약물을 녹이고 촉촉함을 유지(습윤·가소)"
+    },
+    {
+     "name": "포비돈",
+     "role": "결합제",
+     "detail": "과립을 뭉치게 하고 액에서는 가용화·현탁을 도움"
+    },
+    {
+     "name": "정제수",
+     "role": "용제",
+     "detail": "성분을 녹이거나 부피를 맞추는 물"
+    },
+    {
+     "name": "소르비톨스페셜글리세린블렌드",
+     "role": "캡슐 기제",
+     "detail": "연질캡슐 껍질의 가소제·감미 블렌드"
+    },
+    {
+     "name": "폴리에틸렌글리콜400",
+     "role": "용제",
+     "detail": "약물을 녹이는 액상 용매(가소제)"
+    },
+    {
+     "name": "홍화황색소",
+     "role": "착색제",
+     "detail": "천연 유래 황색 색소"
+    },
+    {
+     "name": "젤라틴",
+     "role": "캡슐 기제",
+     "detail": "연질캡슐의 껍질을 만드는 기제"
+    }
+   ]
+  },
+  {
+   "id": "cd-galgeun",
+   "name": "경남갈근탕액",
+   "officialName": "경남갈근탕액",
+   "itemSeq": "202502584",
+   "code": "KGI010",
+   "spec": "10포/상자",
+   "form": "액(한방)",
+   "category": "cold",
+   "efficacy": "감기, 코감기, 두통, 어깨결림, 근육통, 손과 어깨 통증",
+   "efficacyFull": "감기, 코감기, 두통, 어깨결림, 근육통, 손과 어깨통증",
+   "usage": "보통 성인 1회 1포(1회 용량, 75mL)를 1일 3회 식전 또는 식간에(식사때와 식사때 사이에) 복용한다.",
+   "key": "갈근탕 7생약(갈근·마황·계지·작약·감초·대추·건강) — 서양약 없는 순한 한방 감기약",
+   "ingredients": [
+    {
+     "name": "작약",
+     "amount": "1.00",
+     "unit": "그램",
+     "note": "",
+     "cls": "한약(芍藥)",
+     "eff": "진경·진통, 처방의 조화"
+    },
+    {
+     "name": "계지",
+     "amount": "1.00",
+     "unit": "그램",
+     "note": "",
+     "cls": "한약(桂枝)",
+     "eff": "발한·해열, 혈행 촉진"
+    },
+    {
+     "name": "감초",
+     "amount": "0.67",
+     "unit": "그램",
+     "note": "",
+     "cls": "한약(甘草)",
+     "eff": "진해·거담, 위점막 보호, 감미"
+    },
+    {
+     "name": "갈근",
+     "amount": "2.67",
+     "unit": "그램",
+     "note": "",
+     "cls": "한약(葛根)",
+     "eff": "발한·해열, 목과 어깨 결림 완화"
+    },
+    {
+     "name": "마황",
+     "amount": "1.33",
+     "unit": "그램",
+     "note": "",
+     "cls": "한약(麻黃)",
+     "eff": "발한·진해·평천(에페드린 함유)"
+    },
+    {
+     "name": "대추",
+     "amount": "1.33",
+     "unit": "그램",
+     "note": "",
+     "cls": "한약(大棗)",
+     "eff": "보기·완화, 처방의 조화"
+    },
+    {
+     "name": "건강",
+     "amount": "0.33",
+     "unit": "그램",
+     "note": "",
+     "cls": "한약(乾薑)",
+     "eff": "건위·진해, 오한 완화"
+    }
+   ],
+   "additives": [
+    {
+     "name": "시트르산수화물",
+     "role": "pH조절제",
+     "detail": "산성으로 기울여 성분을 안정화"
+    },
+    {
+     "name": "프로필파라벤",
+     "role": "보존제",
+     "detail": "미생물 증식을 막아 제품 변질 방지"
+    },
+    {
+     "name": "정제수",
+     "role": "용제",
+     "detail": "성분을 녹이거나 부피를 맞추는 물"
+    },
+    {
+     "name": "효소처리스테비아",
+     "role": "감미제",
+     "detail": "천연 유래 고감미료"
+    },
+    {
+     "name": "메틸파라벤",
+     "role": "보존제",
+     "detail": "미생물 증식을 막아 제품 변질 방지"
+    },
+    {
+     "name": "수크랄로스",
+     "role": "감미제",
+     "detail": "설탕보다 단 인공 감미료"
+    },
+    {
+     "name": "D-소르비톨 액",
+     "role": "감미제",
+     "detail": "단맛과 보습을 주는 당알코올"
+    }
+   ]
+  },
+  {
+   "id": "cd-bogam",
+   "name": "보감탕액",
+   "officialName": "보감탕액",
+   "itemSeq": "201206767",
+   "code": "BOS011",
+   "spec": "(75mL × 1P) × 10EA",
+   "form": "액(한방, 경방신약)",
+   "category": "cold",
+   "efficacy": "감기 제증상 완화 — 인후통, 오한, 발열, 두통, 관절통, 근육통",
+   "efficacyFull": "감기의 제증상(여러 증상)(인후(목구멍)통, 오한(춥고 떨리는 증상), 발열, 두통, 관절통, 근육통)의 완화",
+   "usage": "보통 성인(만 15세 이상) 1회 1포(1회 용량)를 1일 3회, 식후 30분에 복용한다.\n복용간격은 4시간으로 한다.",
+   "key": "한방 7생약 + 아세트아미노펜 200mg — 열·통증 기본형",
+   "ingredients": [
+    {
+     "name": "작약",
+     "amount": "0.495",
+     "unit": "그램",
+     "note": "",
+     "cls": "한약(芍藥)",
+     "eff": "진경·진통, 처방의 조화"
+    },
+    {
+     "name": "감초",
+     "amount": "0.330",
+     "unit": "그램",
+     "note": "",
+     "cls": "한약(甘草)",
+     "eff": "진해·거담, 위점막 보호, 감미"
+    },
+    {
+     "name": "마황",
+     "amount": "0.660",
+     "unit": "그램",
+     "note": "",
+     "cls": "한약(麻黃)",
+     "eff": "발한·진해·평천(에페드린 함유)"
+    },
+    {
+     "name": "갈근",
+     "amount": "1.320",
+     "unit": "그램",
+     "note": "",
+     "cls": "한약(葛根)",
+     "eff": "발한·해열, 목과 어깨 결림 완화"
+    },
+    {
+     "name": "육계",
+     "amount": "0.495",
+     "unit": "그램",
+     "note": "",
+     "cls": "한약(肉桂)",
+     "eff": "온열감, 혈행 촉진·발한"
+    },
+    {
+     "name": "대추",
+     "amount": "0.660",
+     "unit": "그램",
+     "note": "",
+     "cls": "한약(大棗)",
+     "eff": "보기·완화, 처방의 조화"
+    },
+    {
+     "name": "건강",
+     "amount": "0.165",
+     "unit": "그램",
+     "note": "",
+     "cls": "한약(乾薑)",
+     "eff": "건위·진해, 오한 완화"
+    },
+    {
+     "name": "아세트아미노펜",
+     "amount": "200",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "해열진통제",
+     "eff": "해열, 두통·몸살 통증 완화"
+    }
+   ],
+   "additives": [
+    {
+     "name": "벤조산나트륨",
+     "role": "보존제",
+     "detail": "곰팡이·세균 번식을 막는 방부제"
+    },
+    {
+     "name": "이성화당55%",
+     "role": "감미제",
+     "detail": "단맛을 내고 약의 쓴맛을 가림"
+    },
+    {
+     "name": "시트르산수화물",
+     "role": "pH조절제",
+     "detail": "산성으로 기울여 성분을 안정화"
+    },
+    {
+     "name": "L-멘톨",
+     "role": "청량제",
+     "detail": "시원한 감각을 주는 청량·착향 성분"
+    },
+    {
+     "name": "정제수",
+     "role": "용제",
+     "detail": "성분을 녹이거나 부피를 맞추는 물"
+    }
+   ]
+  },
+  {
+   "id": "cd-bogamcough",
+   "name": "보감탕코프액",
+   "officialName": "보감탕코프액",
+   "itemSeq": "201206766",
+   "code": "BGS011",
+   "spec": "(100mL × 1P) × 10EA",
+   "form": "액(한방, 경방신약)",
+   "category": "cold",
+   "efficacy": "감기 제증상 완화 — 인후통, 기침, 가래, 오한, 발열, 두통, 관절통, 근육통",
+   "efficacyFull": "감기의 제증상(여러 증상)(인후(목구멍)통, 기침, 가래, 오한(춥고 떨리는 증상), 발열, 두통, 관절통, 근육통)의 완화",
+   "usage": "보통 성인(만 15세 이상) 1회 1포(병)(1회 용량)를 1일 3회, 식후 30분에 복용한다.\n복용간격은 4시간으로 한다.",
+   "key": "기침·가래형 — 맥문동·반하·인삼 + 티페피딘(진해)",
+   "ingredients": [
+    {
+     "name": "감초",
+     "amount": "0.333",
+     "unit": "그램",
+     "note": "",
+     "cls": "한약(甘草)",
+     "eff": "진해·거담, 위점막 보호, 감미"
+    },
+    {
+     "name": "갱미",
+     "amount": "1.660",
+     "unit": "그램",
+     "note": "",
+     "cls": "한약(粳米)",
+     "eff": "보기(補氣)·완화, 처방의 조화"
+    },
+    {
+     "name": "대추",
+     "amount": "0.498",
+     "unit": "그램",
+     "note": "",
+     "cls": "한약(大棗)",
+     "eff": "보기·완화, 처방의 조화"
+    },
+    {
+     "name": "맥문동",
+     "amount": "1.332",
+     "unit": "그램",
+     "note": "",
+     "cls": "한약(麥門冬)",
+     "eff": "진해·거담, 기관지 윤택"
+    },
+    {
+     "name": "반하",
+     "amount": "0.832",
+     "unit": "그램",
+     "note": "",
+     "cls": "한약(半夏)",
+     "eff": "거담·진구(구역 완화)"
+    },
+    {
+     "name": "인삼",
+     "amount": "0.333",
+     "unit": "그램",
+     "note": "",
+     "cls": "한약(人蔘)",
+     "eff": "보기·원기 회복"
+    },
+    {
+     "name": "아세트아미노펜",
+     "amount": "200",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "해열진통제",
+     "eff": "해열, 두통·몸살 통증 완화"
+    },
+    {
+     "name": "티페피딘히벤즈산염",
+     "amount": "12.5",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "진해제(비마약성)",
+     "eff": "기침 중추를 억제해 마른기침 완화"
+    }
+   ],
+   "additives": [
+    {
+     "name": "이성화당55%",
+     "role": "감미제",
+     "detail": "단맛을 내고 약의 쓴맛을 가림"
+    },
+    {
+     "name": "L-멘톨",
+     "role": "청량제",
+     "detail": "시원한 감각을 주는 청량·착향 성분"
+    },
+    {
+     "name": "벤조산나트륨",
+     "role": "보존제",
+     "detail": "곰팡이·세균 번식을 막는 방부제"
+    },
+    {
+     "name": "시트르산수화물",
+     "role": "pH조절제",
+     "detail": "산성으로 기울여 성분을 안정화"
+    },
+    {
+     "name": "정제수",
+     "role": "용제",
+     "detail": "성분을 녹이거나 부피를 맞추는 물"
+    }
+   ]
+  },
+  {
+   "id": "cd-bogamnose",
+   "name": "보감탕노즈액",
+   "officialName": "보감탕노즈액",
+   "itemSeq": "201206768",
+   "code": "BAS011",
+   "spec": "(100mL × 1P) × 10EA",
+   "form": "액(한방, 경방신약)",
+   "category": "cold",
+   "efficacy": "감기 제증상 완화 — 콧물, 코막힘, 재채기, 인후통, 오한, 발열, 두통 등",
+   "efficacyFull": "감기의 제증상(여러 증상)(콧물, 코막힘, 재채기, 인후(목구멍)통, 오한(춥고 떨리는 증상), 발열, 두통, 관절통, 근육통)의 완화",
+   "usage": "보통 성인(만 15세 이상) 1회 1포(1회 용량)를 1일 3회, 식후 30분에 복용한다.\n복용간격은 4시간으로 한다.",
+   "key": "코 증상형 — 반하·오미자 + 클로르페니라민(항히스타민)",
+   "ingredients": [
+    {
+     "name": "작약",
+     "amount": "0.825",
+     "unit": "그램",
+     "note": "",
+     "cls": "한약(芍藥)",
+     "eff": "진경·진통, 처방의 조화"
+    },
+    {
+     "name": "감초",
+     "amount": "0.495",
+     "unit": "그램",
+     "note": "",
+     "cls": "한약(甘草)",
+     "eff": "진해·거담, 위점막 보호, 감미"
+    },
+    {
+     "name": "마황",
+     "amount": "0.825",
+     "unit": "그램",
+     "note": "",
+     "cls": "한약(麻黃)",
+     "eff": "발한·진해·평천(에페드린 함유)"
+    },
+    {
+     "name": "반하",
+     "amount": "0.825",
+     "unit": "그램",
+     "note": "",
+     "cls": "한약(半夏)",
+     "eff": "거담·진구(구역 완화)"
+    },
+    {
+     "name": "육계",
+     "amount": "0.495",
+     "unit": "그램",
+     "note": "",
+     "cls": "한약(肉桂)",
+     "eff": "온열감, 혈행 촉진·발한"
+    },
+    {
+     "name": "세신",
+     "amount": "0.495",
+     "unit": "그램",
+     "note": "",
+     "cls": "한약(細辛)",
+     "eff": "진통·진해, 국소 자극"
+    },
+    {
+     "name": "건강",
+     "amount": "0.165",
+     "unit": "그램",
+     "note": "",
+     "cls": "한약(乾薑)",
+     "eff": "건위·진해, 오한 완화"
+    },
+    {
+     "name": "오미자",
+     "amount": "0.825",
+     "unit": "그램",
+     "note": "",
+     "cls": "한약(五味子)",
+     "eff": "진해·진정, 기관지 보호"
+    },
+    {
+     "name": "아세트아미노펜",
+     "amount": "200",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "해열진통제",
+     "eff": "해열, 두통·몸살 통증 완화"
+    },
+    {
+     "name": "클로르페니라민말레산염",
+     "amount": "1.25",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "항히스타민제(1세대)",
+     "eff": "콧물·재채기·가려움 억제"
+    }
+   ],
+   "additives": [
+    {
+     "name": "L-멘톨",
+     "role": "청량제",
+     "detail": "시원한 감각을 주는 청량·착향 성분"
+    },
+    {
+     "name": "시트르산수화물",
+     "role": "pH조절제",
+     "detail": "산성으로 기울여 성분을 안정화"
+    },
+    {
+     "name": "이성화당55%",
+     "role": "감미제",
+     "detail": "단맛을 내고 약의 쓴맛을 가림"
+    },
+    {
+     "name": "벤조산나트륨",
+     "role": "보존제",
+     "detail": "곰팡이·세균 번식을 막는 방부제"
+    },
+    {
+     "name": "정제수",
+     "role": "용제",
+     "detail": "성분을 녹이거나 부피를 맞추는 물"
+    }
+   ]
+  },
+  {
+   "id": "cd-noseal",
+   "name": "노즈알연질캡슐",
+   "officialName": "노즈알연질캡슐(펙소페나딘염산염)",
+   "itemSeq": "202202380",
+   "code": "NAC001",
+   "spec": "860mg × 10캡슐/PTP",
+   "form": "연질캡슐(알피바이오)",
+   "category": "cold",
+   "efficacy": "꽃가루·집먼지 등에 의한 알레르기 비염 증상 완화 — 재채기, 콧물, 코막힘",
+   "efficacyFull": "꽃가루, 집 먼지 (실내 먼지) 등에 의한 다음과 같은 코의 알레르기 증상의 완화 : 재채기, 콧물, 코 막힘",
+   "usage": "성인 및 만 15세 이상 청소년 : 1회 1캡슐, 1일 2회 아침, 저녁에 복용한다.\n만 15세 미만 소아: 이 약에 대한 안전성 및 유효성이 확립되지 않았다.\n신장애 환자 : 사용상의 주의사항 “4. 다음과 같은 사람은 이 약을 복용(사용)하기 전에 의사, 치과의사, 약사와 상의할 것 9) 신장애 환자”항 참조.",
+   "key": "펙소페나딘 60mg 단일성분 — 졸림 적은 2세대 항히스타민",
+   "ingredients": [
+    {
+     "name": "펙소페나딘염산염",
+     "amount": "60.00",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "항히스타민제(2세대, 비진정성)",
+     "eff": "알레르기 비염 증상 완화"
+    }
+   ],
+   "additives": [
+    {
+     "name": "정제수",
+     "role": "용제",
+     "detail": "성분을 녹이거나 부피를 맞추는 물"
+    },
+    {
+     "name": "폴리에틸렌글리콜600",
+     "role": "용제",
+     "detail": "약물을 녹이는 액상 용매"
+    },
+    {
+     "name": "포비돈",
+     "role": "결합제",
+     "detail": "과립을 뭉치게 하고 액에서는 가용화·현탁을 도움"
+    },
+    {
+     "name": "젤라틴",
+     "role": "캡슐 기제",
+     "detail": "연질캡슐의 껍질을 만드는 기제"
+    },
+    {
+     "name": "시트르산",
+     "role": "pH조절제",
+     "detail": "산성으로 기울여 성분을 안정화"
+    },
+    {
+     "name": "부분탈수유동소르비톨",
+     "role": "감미제",
+     "detail": "단맛과 캡슐 껍질 가소성"
+    },
+    {
+     "name": "치자청색소",
+     "role": "착색제",
+     "detail": "천연 유래 청색 색소"
+    },
+    {
+     "name": "락색소",
+     "role": "착색제",
+     "detail": "레이크 형태의 착색 안료"
+    },
+    {
+     "name": "프로필렌글리콜",
+     "role": "용제",
+     "detail": "약물을 녹이고 촉촉함을 유지(습윤·가소)"
+    }
+   ]
+  },
+  {
+   "id": "cd-garen",
+   "name": "가렌쿨캡슐",
+   "officialName": "가렌쿨캡슐(에르도스테인)",
+   "itemSeq": "202502925",
+   "code": "(신제품)",
+   "spec": "—",
+   "form": "경질캡슐",
+   "category": "cold",
+   "efficacy": "급·만성 호흡기질환에서의 점액용해 및 거담",
+   "efficacyFull": "급ㆍ만성 호흡기질환에서의 점액용해 및 거담",
+   "usage": "성인: 에르도스테인으로서 1회 300 mg을 1일 2～3회 경구투여한다.\n급성 호흡기질환에 투여 시 연속으로 10일 이상 투여하지 않는다",
+   "key": "에르도스테인 300mg — 가래 삭히는 뮤코리틱 단일제",
+   "ingredients": [
+    {
+     "name": "에르도스테인",
+     "amount": "300.0",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "점액용해제(뮤코리틱)",
+     "eff": "가래의 점도를 낮춰 배출 촉진"
+    }
+   ],
+   "additives": [
+    {
+     "name": "전분글리콜산나트륨",
+     "role": "붕해제",
+     "detail": "물을 만나 부풀어 정제를 빨리 녹임"
+    },
+    {
+     "name": "스테아르산마그네슘",
+     "role": "활택제",
+     "detail": "타정기와 마찰을 줄여 정제가 잘 빠지게 함"
+    },
+    {
+     "name": "경질무수규산",
+     "role": "유동화제",
+     "detail": "가루가 뭉치지 않게 흐름을 좋게 함"
+    },
+    {
+     "name": "미결정셀룰로오스",
+     "role": "희석제",
+     "detail": "정제 부피를 채우고 결합을 도움"
+    },
+    {
+     "name": "탤크",
+     "role": "활택제",
+     "detail": "마찰을 줄이는 활택·부형제"
+    },
+    {
+     "name": "히드록시프로필셀룰로오스",
+     "role": "결합제",
+     "detail": "가루를 뭉치게 하고 피막·점도를 만듦"
+    },
+    {
+     "name": "크로스포비돈",
+     "role": "붕해제",
+     "detail": "강한 팽윤으로 정제를 빠르게 붕해"
+    },
+    {
+     "name": "캡슐",
+     "role": "캡슐 기제",
+     "detail": "경질캡슐의 껍질"
+    }
+   ]
+  },
+  {
+   "id": "vt-continue",
+   "name": "파워비큐콘티뉴800정",
+   "officialName": "파워비큐콘티뉴800정",
+   "itemSeq": "202400002",
+   "code": "PBT001",
+   "spec": "1,448mg × 60정(30정/병 × 2)",
+   "form": "정",
+   "category": "vitamin",
+   "efficacy": "비타민B1·B2·B6·D 보급 — 육체피로, 임신·수유기, 병중·병후, 발육기, 노년기 / 신경통·근육통·관절통, 구내염·피부염 완화",
+   "efficacyFull": "1. 다음 경우의 비타민 D, B 1 , B 2 , B 6 의 보급\n- 육체피로\n- 임신․수유기\n- 병중․병후(병을 앓는 동안이나 회복 후)의 체력저하시\n- 발육기\n- 노년기\n- 이 약에 함유된 비타민 등의 효능․효과는 다음과 같다.\n․ 뼈, 이의 발육불량\n․ 구루병의 예방\n․ 다음 증상의 완화 : 신경통, 근육통, 관절통(요통, 어깨결림 등)\n․ 각기 ․눈의피로\n․ 다음 증상의 완화 : 구각염(입꼬리염), 구순염(입술염), 구내염(입안염), 설염(혀염), 습진, 피부염",
+   "usage": "만 19세 이상 성인 : 1일 1회, 1회 1정 복용한다.",
+   "key": "콘드로이틴 800mg + 비타민 13종 — 관절까지 챙기는 종합비타민",
+   "ingredients": [
+    {
+     "name": "콘드로이틴설페이트나트륨",
+     "amount": "800",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "연골 보호 성분",
+     "eff": "연골·관절 건강 보조"
+    },
+    {
+     "name": "벤포티아민",
+     "amount": "50",
+     "unit": "밀리그램",
+     "note": "티아민염산염(으)로서 36.15 밀리그램",
+     "cls": "비타민B1 유도체",
+     "eff": "신경·근육 기능, 피로 회복"
+    },
+    {
+     "name": "니코틴산아미드",
+     "amount": "30",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "비타민B3",
+     "eff": "피부·점막 건강, 에너지 대사 보조"
+    },
+    {
+     "name": "피리독신염산염",
+     "amount": "50",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "비타민B6",
+     "eff": "구내염·피부염 개선, 신경 기능 유지"
+    },
+    {
+     "name": "판토텐산칼슘",
+     "amount": "15",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "비타민B5",
+     "eff": "피부·점막 건강, 대사 보조"
+    },
+    {
+     "name": "리보플라빈",
+     "amount": "6",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "비타민B2",
+     "eff": "피부·점막 건강, 구내염·눈의 피로 완화"
+    },
+    {
+     "name": "비스벤티아민",
+     "amount": "10",
+     "unit": "밀리그램",
+     "note": "티아민염산염(으)로서 8.75 밀리그램",
+     "cls": "비타민B1 유도체(지용성)",
+     "eff": "신경 기능 유지, 피로 회복"
+    },
+    {
+     "name": "메코발라민",
+     "amount": "1",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "비타민B12",
+     "eff": "말초신경 기능 유지, 신경통·빈혈 보조"
+    },
+    {
+     "name": "산화마그네슘",
+     "amount": "50",
+     "unit": "밀리그램",
+     "note": "마그네슘(으)로서 30.16 밀리그램",
+     "cls": "마그네슘제",
+     "eff": "마그네슘 보급, 근육경련·신경 안정"
+    },
+    {
+     "name": "시트르산칼슘수화물",
+     "amount": "100",
+     "unit": "밀리그램",
+     "note": "칼슘(으)로서 21.08 밀리그램",
+     "cls": "칼슘제",
+     "eff": "칼슘 보급, 뼈·치아 건강"
+    },
+    {
+     "name": "이노시톨",
+     "amount": "20",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "비타민B군 유사물질",
+     "eff": "지질 대사 보조"
+    },
+    {
+     "name": "산화아연",
+     "amount": "5",
+     "unit": "밀리그램",
+     "note": "아연(으)로서 4.02 밀리그램",
+     "cls": "아연제",
+     "eff": "아연 보급, 피부·면역 보조"
+    },
+    {
+     "name": "콜린타르타르산염",
+     "amount": "20",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "콜린",
+     "eff": "지질 대사·간 기능 보조"
+    },
+    {
+     "name": "콜레칼시페롤농축분말",
+     "amount": "10",
+     "unit": "밀리그램",
+     "note": "비타민D(으)로서 1000 아이.유",
+     "cls": "비타민D3",
+     "eff": "칼슘 흡수를 촉진하고 뼈 건강 유지"
+    }
+   ],
+   "additives": [
+    {
+     "name": "유당수화물",
+     "role": "희석제",
+     "detail": "정제의 부피를 채우는 대표 부형제"
+    },
+    {
+     "name": "전분글리콜산나트륨",
+     "role": "붕해제",
+     "detail": "물을 만나 부풀어 정제를 빨리 녹임"
+    },
+    {
+     "name": "탭쉴드갈색(29B1093)",
+     "role": "코팅제",
+     "detail": "정제 표면을 덮는 갈색 코팅 프리믹스"
+    },
+    {
+     "name": "경질무수규산",
+     "role": "유동화제",
+     "detail": "가루가 뭉치지 않게 흐름을 좋게 함"
+    },
+    {
+     "name": "스테아르산마그네슘",
+     "role": "활택제",
+     "detail": "타정기와 마찰을 줄여 정제가 잘 빠지게 함"
+    }
+   ]
+  },
+  {
+   "id": "vt-drink",
+   "name": "파워비큐액",
+   "officialName": "파워비큐액",
+   "itemSeq": "202003733",
+   "code": "PBI100",
+   "spec": "100mL × 1병",
+   "form": "액(드링크)",
+   "category": "vitamin",
+   "efficacy": "비타민B1·B2·B6 보급 — 육체피로, 임신·수유기, 병중·병후 / 신경통·근육통·구내염·피부염 완화 / 아연 보급",
+   "efficacyFull": "1. 다음경우의 비타민B1, B2, B6의 보급 : 육체피로, 임신‧수유기, 병중‧병후(병을 앓는 동안이나 회복 후)의 체력저하 시\n2. 이 약에 함유된 비타민 등의 효능‧효과는 다음과 같다.\n- 다음 증상의 완화 : 신경통, 근육통, 관절통(요통, 어깨결림 등), 구각염(입꼬리염), 구순염(입술염), 구내염(입안염), 설염(혀염), 습진, 피부염\n- 각기, 눈의 피로\n3. 아연의 보급",
+   "usage": "만 12세 이상 및 성인 : 1일 2회, 1회 1병 식후 복용",
+   "key": "벤포티아민 50mg 드링크 + 우르소데옥시콜산 — 피로 회복 액제",
+   "ingredients": [
+    {
+     "name": "벤포티아민",
+     "amount": "50.0",
+     "unit": "밀리그램",
+     "note": "티아민염산염으로서 36.16mg",
+     "cls": "비타민B1 유도체",
+     "eff": "신경·근육 기능, 피로 회복"
+    },
+    {
+     "name": "니코틴산아미드",
+     "amount": "50.0",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "비타민B3",
+     "eff": "피부·점막 건강, 에너지 대사 보조"
+    },
+    {
+     "name": "피리독신염산염",
+     "amount": "50.0",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "비타민B6",
+     "eff": "구내염·피부염 개선, 신경 기능 유지"
+    },
+    {
+     "name": "리보플라빈포스페이트나트륨",
+     "amount": "12.0",
+     "unit": "밀리그램",
+     "note": "리보플라빈으로서 9.4mg",
+     "cls": "비타민B2 유도체",
+     "eff": "피부·점막 건강, 구내염·눈의 피로 완화"
+    },
+    {
+     "name": "산화아연",
+     "amount": "24.932",
+     "unit": "밀리그램",
+     "note": "아연으로서 20mg",
+     "cls": "아연제",
+     "eff": "아연 보급, 피부·면역 보조"
+    },
+    {
+     "name": "토코페롤아세테이트",
+     "amount": "30",
+     "unit": "밀리그램",
+     "note": "비타민E(으)로서 30 아이.유",
+     "cls": "비타민E",
+     "eff": "항산화, 말초혈행 개선"
+    },
+    {
+     "name": "우르소데옥시콜산",
+     "amount": "10.0",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "담즙산제",
+     "eff": "담즙 분비 촉진, 간 기능 보조"
+    }
+   ],
+   "additives": [
+    {
+     "name": "드링크향(20021002)",
+     "role": "착향제",
+     "detail": "음용감을 좋게 하는 착향제"
+    },
+    {
+     "name": "에탄올(95)",
+     "role": "용제",
+     "detail": "휘발성 용매 - 빨리 마르고 청량감"
+    },
+    {
+     "name": "폴리옥실40·경화피마자유",
+     "role": "가용화제",
+     "detail": "지용성 비타민·향을 물에 녹여주는 계면활성제"
+    },
+    {
+     "name": "아세설팜칼륨",
+     "role": "감미제",
+     "detail": "쓴맛을 가리는 인공 감미료"
+    },
+    {
+     "name": "이성화당",
+     "role": "감미제",
+     "detail": "단맛을 내고 쓴맛을 가림"
+    },
+    {
+     "name": "드링크향(20024169)",
+     "role": "착향제",
+     "detail": "음용감을 좋게 하는 착향제"
+    },
+    {
+     "name": "베타덱스",
+     "role": "희석제",
+     "detail": "베타시클로덱스트린 - 쓴맛·냄새를 감싸 안정화"
+    },
+    {
+     "name": "시트르산수화물",
+     "role": "pH조절제",
+     "detail": "산성으로 기울여 성분을 안정화"
+    },
+    {
+     "name": "수크랄로스",
+     "role": "감미제",
+     "detail": "설탕보다 단 인공 감미료"
+    },
+    {
+     "name": "시트르산나트륨수화물",
+     "role": "pH조절제",
+     "detail": "완충작용으로 pH를 일정하게 유지"
+    },
+    {
+     "name": "벤조산나트륨",
+     "role": "보존제",
+     "detail": "곰팡이·세균 번식을 막는 방부제"
+    },
+    {
+     "name": "정제수",
+     "role": "용제",
+     "detail": "성분을 녹이거나 부피를 맞추는 물"
+    },
+    {
+     "name": "염화나트륨",
+     "role": "등장화제",
+     "detail": "점도를 조절하고 삼투압을 맞춤"
+    },
+    {
+     "name": "효소처리스테비아",
+     "role": "감미제",
+     "detail": "천연 유래 고감미료"
+    }
+   ]
+  },
+  {
+   "id": "tp-cereson",
+   "name": "쎄레손크림",
+   "officialName": "쎄레손크림",
+   "itemSeq": "200001729",
+   "code": "SLO001",
+   "spec": "30g",
+   "form": "크림(시믹씨엠오코리아)",
+   "category": "topical",
+   "efficacy": "2차 감염된 알레르기성·염증성 피부질환 — 습진, 접촉피부염, 지루피부염, 아토피, 간찰진, 건선 / 1도 화상",
+   "efficacyFull": "- 2차 감염된 알레르기성 또는 염증성 피부질환 : 습진, 접촉피부염, 지루피부염, 아토피피부\n염, 광피부염, 만성단순태선, 간찰진(피부스침증), 박탈피부염, 가려움, 건선\n- 1도 화상",
+   "usage": "1일 1～3회 환부에 적당량을 바른다.",
+   "key": "베타메타손(스테로이드)+겐타마이신(항생제) — 염증+감염 동시에",
+   "ingredients": [
+    {
+     "name": "베타메타손발레레이트",
+     "amount": "0.61",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "스테로이드(중간 강도)",
+     "eff": "피부 염증·가려움 억제"
+    },
+    {
+     "name": "겐타마이신황산염",
+     "amount": "1",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "아미노글리코시드계 항생제",
+     "eff": "세균 감염 억제(2차 감염 예방)"
+    }
+   ],
+   "additives": [
+    {
+     "name": "팔미트산세틸",
+     "role": "유화안정제",
+     "detail": "유화를 안정화하고 크림 감촉을 개선"
+    },
+    {
+     "name": "소르비탄스테아레이트",
+     "role": "유화제",
+     "detail": "크림의 유화를 안정화"
+    },
+    {
+     "name": "프로필파라벤",
+     "role": "보존제",
+     "detail": "미생물 증식을 막아 제품 변질 방지"
+    },
+    {
+     "name": "프로필렌글리콜",
+     "role": "용제",
+     "detail": "약물을 녹이고 촉촉함을 유지(습윤·가소)"
+    },
+    {
+     "name": "경질유동파라핀",
+     "role": "유상기제",
+     "detail": "크림·연고의 기름 성분 기제"
+    },
+    {
+     "name": "메틸파라벤",
+     "role": "보존제",
+     "detail": "미생물 증식을 막아 제품 변질 방지"
+    },
+    {
+     "name": "폴리소르베이트60",
+     "role": "유화제",
+     "detail": "물과 기름을 섞어 안정한 유화액을 만듦"
+    },
+    {
+     "name": "백색바셀린",
+     "role": "유상기제",
+     "detail": "연고의 대표 탄화수소 기제"
+    },
+    {
+     "name": "정제수",
+     "role": "용제",
+     "detail": "성분을 녹이거나 부피를 맞추는 물"
+    },
+    {
+     "name": "세탄올",
+     "role": "유화안정제",
+     "detail": "고급알코올로 유화를 안정화"
+    }
+   ]
+  },
+  {
+   "id": "tp-panteneu",
+   "name": "판테뉴크림",
+   "officialName": "판테뉴크림(D-판테놀)",
+   "itemSeq": "202300165",
+   "code": "PNO001",
+   "spec": "30g",
+   "form": "크림",
+   "category": "topical",
+   "efficacy": "상처, 화상, 찢긴 상처(수유기 유두균열), 욕창, 급·만성 피부염, 습진, 피부궤양, 기저귀 발진, 일광피부염",
+   "efficacyFull": "상처, 화상, 찢긴 상처(수유기 중의 유두균열(갈라짐) 등), 욕창, 급ㆍ만성 피부염, 습진, 피부 궤양, 기저귀 발진, 햇볕에 탄 곳(일광피부염)",
+   "usage": "1) 상처를 청결히 한 후 환부에 1일 1-수회 바른다.\n2) 수유기 중의 유두균열에는 매 수유 직후 유두에 바른다.\n3) 기저귀 발진에는 기저귀 교체 후 바른다.",
+   "key": "D-판테놀 5% — 피부 재생·보습 단일성분",
+   "ingredients": [
+    {
+     "name": "D-판테놀",
+     "amount": "50",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "비타민B5 유도체",
+     "eff": "피부 재생·보습, 상처·화상 치유 촉진"
+    }
+   ],
+   "additives": [
+    {
+     "name": "세토스테아릴알코올",
+     "role": "유화안정제",
+     "detail": "고급알코올로 유화를 안정화하고 광택을 줌"
+    },
+    {
+     "name": "카르복시메틸셀룰로오스나트륨",
+     "role": "점증제",
+     "detail": "점도를 높여 현탁·도포성을 좋게 함"
+    },
+    {
+     "name": "옥수수전분",
+     "role": "희석제",
+     "detail": "부형·붕해를 겸하는 전분"
+    },
+    {
+     "name": "글리세린모노스테아레이트",
+     "role": "유화제",
+     "detail": "크림의 유화 안정과 매끄러운 감촉"
+    },
+    {
+     "name": "부틸렌글리콜",
+     "role": "습윤제",
+     "detail": "수분을 잡아주는 보습·용제"
+    },
+    {
+     "name": "카프릴릭·카프릭트리글리세리드",
+     "role": "유상기제",
+     "detail": "크림의 가벼운 유상 기제"
+    },
+    {
+     "name": "메틸파라벤",
+     "role": "보존제",
+     "detail": "미생물 증식을 막아 제품 변질 방지"
+    },
+    {
+     "name": "정제수",
+     "role": "용제",
+     "detail": "성분을 녹이거나 부피를 맞추는 물"
+    },
+    {
+     "name": "에데트산나트륨수화물",
+     "role": "안정화제",
+     "detail": "금속 이온을 붙잡아 변색·산패를 막음"
+    },
+    {
+     "name": "경질무수규산",
+     "role": "유동화제",
+     "detail": "가루가 뭉치지 않게 흐름을 좋게 함"
+    },
+    {
+     "name": "유동파라핀",
+     "role": "유상기제",
+     "detail": "피부를 덮어 보호하는 기름 기제"
+    },
+    {
+     "name": "시트르산수화물",
+     "role": "pH조절제",
+     "detail": "산성으로 기울여 성분을 안정화"
+    },
+    {
+     "name": "프로필파라벤",
+     "role": "보존제",
+     "detail": "미생물 증식을 막아 제품 변질 방지"
+    },
+    {
+     "name": "디메티콘",
+     "role": "소포제",
+     "detail": "거품을 잡고 피부 보호막을 만드는 실리콘"
+    },
+    {
+     "name": "폴리옥실40스테아레이트",
+     "role": "유화제",
+     "detail": "크림의 유화와 점도 조절"
+    },
+    {
+     "name": "토코페롤아세테이트",
+     "role": "산화방지제",
+     "detail": "산화를 막아 제품을 안정화(비타민E)"
+    }
+   ]
+  },
+  {
+   "id": "tp-mosfence",
+   "name": "모스펜스",
+   "officialName": "모스세이프가드액(이카리딘)(무향,자스민향,피톤치드향,레몬향)",
+   "itemSeq": "201805027",
+   "code": "MSG002",
+   "spec": "60mL",
+   "form": "액(기피제)",
+   "category": "topical",
+   "efficacy": "모기, 진드기(털진드기·작은소참진드기 포함)의 기피",
+   "efficacyFull": "모기, 진드기(털진드기, 작은소참진드기 포함)의 기피",
+   "usage": "약 10~20cm의 거리에서 얼굴(눈과 입주위 제외), 목, 팔, 다리 등 노출부위 및 신발, 양말, 의복 등에 적당량을 분사한다.",
+   "key": "이카리딘 15% — 등록명은 '모스세이프가드액', 일명제약 허가",
+   "ingredients": [
+    {
+     "name": "이카리딘",
+     "amount": "15.0",
+     "unit": "그램",
+     "note": "",
+     "cls": "기피제",
+     "eff": "모기·진드기를 쫓는 기피 작용"
+    }
+   ],
+   "additives": [
+    {
+     "name": "시트르산",
+     "role": "pH조절제",
+     "detail": "산성으로 기울여 성분을 안정화"
+    },
+    {
+     "name": "글리세린",
+     "role": "습윤제",
+     "detail": "수분을 잡아 건조를 막는 보습제"
+    },
+    {
+     "name": "정제수",
+     "role": "용제",
+     "detail": "성분을 녹이거나 부피를 맞추는 물"
+    },
+    {
+     "name": "폴리소르베이트80",
+     "role": "가용화제",
+     "detail": "기름 성분을 물에 고루 풀어주는 계면활성제"
+    },
+    {
+     "name": "에탄올(99.5)",
+     "role": "용제",
+     "detail": "휘발성 용매 - 빨리 마르고 청량감"
+    },
+    {
+     "name": "시트르산나트륨",
+     "role": "pH조절제",
+     "detail": "완충작용으로 pH를 일정하게 유지"
+    }
+   ]
+  },
+  {
+   "id": "tp-mosschoolkid",
+   "name": "모스쿨키드크림",
+   "officialName": "모스쿨키드크림",
+   "itemSeq": "201501235",
+   "code": "MKC030",
+   "spec": "30g",
+   "form": "크림",
+   "category": "topical",
+   "efficacy": "가려움, 피부염, 습진, 두드러기, 땀띠, 동상, 벌레 물림, 짓무름",
+   "efficacyFull": "가려움, 피부염, 습진, 두드러기, 땀띠, 동상, 벌레 물림, 짓무름",
+   "usage": "1일 수회 환부에 적당량을 바른다.",
+   "key": "디펜히드라민+덱스판테놀+비타민E+글리시리진산이칼륨 — 아이용 가려움 크림",
+   "ingredients": [
+    {
+     "name": "디펜히드라민",
+     "amount": "10",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "항히스타민제",
+     "eff": "가려움·알레르기 반응 억제"
+    },
+    {
+     "name": "덱스판테놀",
+     "amount": "10",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "비타민B5 유도체",
+     "eff": "피부 재생·보습"
+    },
+    {
+     "name": "토코페롤아세테이트",
+     "amount": "10",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "비타민E",
+     "eff": "항산화, 말초혈행 개선"
+    },
+    {
+     "name": "글리시리진산이칼륨",
+     "amount": "5",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "감초 유래 성분",
+     "eff": "항염·진해, 위점막 보호"
+    }
+   ],
+   "additives": [
+    {
+     "name": "폴리옥실40스테아레이트",
+     "role": "유화제",
+     "detail": "크림의 유화와 점도 조절"
+    },
+    {
+     "name": "메틸파라벤",
+     "role": "보존제",
+     "detail": "미생물 증식을 막아 제품 변질 방지"
+    },
+    {
+     "name": "부틸렌글리콜",
+     "role": "습윤제",
+     "detail": "수분을 잡아주는 보습·용제"
+    },
+    {
+     "name": "스테아릴알코올",
+     "role": "유화안정제",
+     "detail": "고급알코올로 유화를 안정화하고 크림에 단단함을 줌"
+    },
+    {
+     "name": "카보머",
+     "role": "점증제",
+     "detail": "겔을 만드는 대표 점증제"
+    },
+    {
+     "name": "유동파라핀",
+     "role": "유상기제",
+     "detail": "피부를 덮어 보호하는 기름 기제"
+    },
+    {
+     "name": "정제수",
+     "role": "용제",
+     "detail": "성분을 녹이거나 부피를 맞추는 물"
+    },
+    {
+     "name": "트리에탄올아민",
+     "role": "pH조절제",
+     "detail": "유화액·겔의 pH를 중화"
+    },
+    {
+     "name": "솔비탄모노스테아레이트",
+     "role": "유화제",
+     "detail": "유화액을 안정하게 유지"
+    },
+    {
+     "name": "농글리세린",
+     "role": "습윤제",
+     "detail": "보습과 점도 조절(가소제)"
+    },
+    {
+     "name": "세탄올",
+     "role": "유화안정제",
+     "detail": "고급알코올로 유화를 안정화"
+    },
+    {
+     "name": "디메티콘",
+     "role": "소포제",
+     "detail": "거품을 잡고 피부 보호막을 만드는 실리콘"
+    }
+   ]
+  },
+  {
+   "id": "tp-mosschool",
+   "name": "모스쿨액",
+   "officialName": "모스쿨액",
+   "itemSeq": "200811147",
+   "code": "MCS041",
+   "spec": "40mL",
+   "form": "액",
+   "category": "topical",
+   "efficacy": "습진, 피부염, 땀띠, 옻 등에 의한 피부염, 가려움, 벌레 물린 데, 두드러기",
+   "efficacyFull": "습진, 피부염, 땀띠, 옻 등에 의한 피부염, 가려움, 벌레물린데, 두드러기",
+   "usage": "1일 수회 환부(질환 부위)에 적당량을 바른다.",
+   "key": "크로타미톤+멘톨·캄파+디펜히드라민+디부카인+에녹솔론 6성분 액",
+   "ingredients": [
+    {
+     "name": "크로타미톤",
+     "amount": "5",
+     "unit": "그램",
+     "note": "",
+     "cls": "항소양제",
+     "eff": "가려움증을 완화"
+    },
+    {
+     "name": "L-멘톨",
+     "amount": "3.5",
+     "unit": "그램",
+     "note": "",
+     "cls": "청량·국소자극제",
+     "eff": "피부·점막에 청량감을 주고 가려움·통증을 완화"
+    },
+    {
+     "name": "dl-캄파",
+     "amount": "3",
+     "unit": "그램",
+     "note": "",
+     "cls": "국소자극제",
+     "eff": "피부를 자극해 혈행을 촉진하고 진통을 보조"
+    },
+    {
+     "name": "디펜히드라민",
+     "amount": "1",
+     "unit": "그램",
+     "note": "",
+     "cls": "항히스타민제",
+     "eff": "가려움·알레르기 반응 억제"
+    },
+    {
+     "name": "디부카인염산염",
+     "amount": "0.5",
+     "unit": "그램",
+     "note": "",
+     "cls": "국소마취제",
+     "eff": "국소 통증·가려움 완화"
+    },
+    {
+     "name": "에녹솔론",
+     "amount": "0.1",
+     "unit": "그램",
+     "note": "",
+     "cls": "스테로이드(약한 강도)",
+     "eff": "국소 염증·가려움 억제"
+    }
+   ],
+   "additives": [
+    {
+     "name": "에탄올(95)",
+     "role": "용제",
+     "detail": "휘발성 용매 - 빨리 마르고 청량감"
+    },
+    {
+     "name": "트롤아민",
+     "role": "pH조절제",
+     "detail": "카보머를 중화해 겔을 만들고 pH 조절"
+    },
+    {
+     "name": "카보머",
+     "role": "점증제",
+     "detail": "겔을 만드는 대표 점증제"
+    },
+    {
+     "name": "정제수",
+     "role": "용제",
+     "detail": "성분을 녹이거나 부피를 맞추는 물"
+    },
+    {
+     "name": "폴리소르베이트80",
+     "role": "가용화제",
+     "detail": "기름 성분을 물에 고루 풀어주는 계면활성제"
+    }
+   ]
+  },
+  {
+   "id": "tp-kinoral",
+   "name": "키노랄액",
+   "officialName": "키노랄액(케토코나졸)",
+   "itemSeq": "199501118",
+   "code": "KNL911",
+   "spec": "100mL",
+   "form": "액(샴푸형)",
+   "category": "topical",
+   "efficacy": "효모균(Pityrosporum)에 의한 피부질환 — 비듬, 지루피부염, 어루러기",
+   "efficacyFull": "효모균(Pityrosporum)에 의한 다음의 피부질환 : 비듬, 지루피부염, 어루러기",
+   "usage": "감염부위(몸통, 얼굴, 두피, 머리카락)에 이 약을 바르고 일반샴푸처럼 3 - 5분간 적용한 후에 헹구어 낸다.\n1. 비듬 및 지루피부염\n1) 치료 : 1주 2회, 2-4주간 적용\n2) 재발방지 : 1-2주마다 1회 적용\n2. 어루러기\n1) 치료 : 1일 1회, 최대 5일간 적용\n2) 재발방지 : 어루러기 반점은 일광에 노출되면 더욱 선명해지므로 일광에 노출시키기 전에 단일 요법으로 1일 1회, 최대 3일간 적용\n치료기간 이후에도 임상적인 증상이 개선되지 않으면 진단을 다시 해야 한다.",
+   "key": "케토코나졸 2% — 말라세지아균을 잡는 샴푸형",
+   "ingredients": [
+    {
+     "name": "케토코나졸",
+     "amount": "2",
+     "unit": "그램",
+     "note": "",
+     "cls": "항진균제(이미다졸계)",
+     "eff": "말라세지아균을 억제해 비듬·지루피부염 개선"
+    }
+   ],
+   "additives": [
+    {
+     "name": "염화나트륨",
+     "role": "등장화제",
+     "detail": "점도를 조절하고 삼투압을 맞춤"
+    },
+    {
+     "name": "염산",
+     "role": "pH조절제",
+     "detail": "알칼리성 액을 산성으로 조절"
+    },
+    {
+     "name": "정제수",
+     "role": "용제",
+     "detail": "성분을 녹이거나 부피를 맞추는 물"
+    },
+    {
+     "name": "수산화나트륨",
+     "role": "pH조절제",
+     "detail": "알칼리로 기울여 점도·안정성 조절"
+    },
+    {
+     "name": "소디움라우릴에테르설페이트",
+     "role": "계면활성제",
+     "detail": "세정·기포를 만드는 대표 계면활성제"
+    },
+    {
+     "name": "적색 40호",
+     "role": "착색제",
+     "detail": "제품을 붉게 물들이는 색소"
+    },
+    {
+     "name": "발삼향",
+     "role": "착향제",
+     "detail": "향을 더하는 착향 성분"
+    },
+    {
+     "name": "이미듀리아",
+     "role": "보존제",
+     "detail": "이미다졸리디닐우레아 계열 방부제"
+    },
+    {
+     "name": "디나트륨라우레스설포숙시네이트",
+     "role": "계면활성제",
+     "detail": "자극이 적은 보조 세정·기포제"
+    },
+    {
+     "name": "코카미드디이에이",
+     "role": "계면활성제",
+     "detail": "기포를 안정시키는 보조 계면활성제"
+    },
+    {
+     "name": "폴리쿼터늄-7",
+     "role": "점증제",
+     "detail": "양이온성 고분자로 점도와 감촉을 조절"
+    },
+    {
+     "name": "라우라미드디이에이",
+     "role": "계면활성제",
+     "detail": "기포를 안정시키는 보조 계면활성제"
+    }
+   ]
+  },
+  {
+   "id": "tp-tinun",
+   "name": "티눈스립에이액",
+   "officialName": "티눈스립에이액",
+   "itemSeq": "200001731",
+   "code": "TSB015",
+   "spec": "15mL",
+   "form": "액(퍼슨 위탁)",
+   "category": "topical",
+   "efficacy": "티눈, 못(굳은살)",
+   "efficacyFull": "티눈, 못(굳은살)",
+   "usage": "(액제)\n1일 1 ～ 2회 적당량을 환부에 바른다. 이전에 생성된 피막을 제거한 후 바른다.\n(경고제)\n중앙의 약고부분을 1～2일 간격으로 환부(질환 부위)에 붙이고 움직이지 않도록 고정한다.",
+   "key": "살리실산 10% + 락트산 10% — 각질을 녹이는 이중 각질용해",
+   "ingredients": [
+    {
+     "name": "살리실산",
+     "amount": "10",
+     "unit": "그램",
+     "note": "",
+     "cls": "각질용해제",
+     "eff": "각질을 녹여 항진균제의 침투를 도움"
+    },
+    {
+     "name": "락트산",
+     "amount": "10",
+     "unit": "그램",
+     "note": "",
+     "cls": "각질연화제",
+     "eff": "굳은살·각질을 녹여 제거를 도움"
+    }
+   ],
+   "additives": [
+    {
+     "name": "아세톤",
+     "role": "용제",
+     "detail": "휘발성 용제 - 각질을 말리고 녹임"
+    },
+    {
+     "name": "황색5호",
+     "role": "착색제",
+     "detail": "제품을 노랗게 물들이는 색소"
+    },
+    {
+     "name": "초산이소아밀",
+     "role": "착향제",
+     "detail": "바나나 같은 향을 내는 용매성 향료"
+    },
+    {
+     "name": "피록실린",
+     "role": "착색제",
+     "detail": "액제에 붉은 갈색을 내는 염료"
+    }
+   ]
+  },
+  {
+   "id": "dg-powerliver",
+   "name": "파워리버연질캡슐350밀리그램",
+   "officialName": "파워리버연질캡슐350밀리그램(밀크시슬열매건조엑스)",
+   "itemSeq": "202402793",
+   "code": "PRC350",
+   "spec": "(60캡슐/케이스) × 2EA",
+   "form": "연질캡슐",
+   "category": "digest",
+   "efficacy": "독성간질환, 만성간염, 간경변의 보조치료",
+   "efficacyFull": "다음 질환의 보조치료: 독성간질환, 만성간염, 간경변",
+   "usage": "1일 1회, 1회 1캡슐",
+   "key": "밀크시슬 열매건조엑스 350mg(실리마린 196mg) — 간 보조",
+   "ingredients": [
+    {
+     "name": "밀크시슬열매건조엑스",
+     "amount": "350.00",
+     "unit": "밀리그램",
+     "note": "실리마린(으)로서 196 밀리그램",
+     "cls": "실리마린(간보호)",
+     "eff": "간세포 보호·간기능 개선 보조"
+    }
+   ],
+   "additives": [
+    {
+     "name": "레시틴",
+     "role": "유화제",
+     "detail": "연질캡슐 내용물의 유화·분산제"
+    },
+    {
+     "name": "청색1호",
+     "role": "착색제",
+     "detail": "제품을 파랗게 물들이는 색소"
+    },
+    {
+     "name": "젤라틴",
+     "role": "캡슐 기제",
+     "detail": "연질캡슐의 껍질을 만드는 기제"
+    },
+    {
+     "name": "야자경화유",
+     "role": "유상기제",
+     "detail": "캡슐 내용물의 고체 유지"
+    },
+    {
+     "name": "적색40호",
+     "role": "착색제",
+     "detail": "제품을 붉게 물들이는 색소"
+    },
+    {
+     "name": "농글리세린",
+     "role": "습윤제",
+     "detail": "보습과 점도 조절(가소제)"
+    },
+    {
+     "name": "콩기름",
+     "role": "유상기제",
+     "detail": "연질캡슐 내용물의 유상 용매"
+    },
+    {
+     "name": "황납",
+     "role": "광택제",
+     "detail": "캡슐·정제에 광택과 피막"
+    },
+    {
+     "name": "산화티탄",
+     "role": "차광제",
+     "detail": "빛을 막고 하얀 색을 내는 안료"
+    },
+    {
+     "name": "소르비톨 액(비결정성)",
+     "role": "감미제",
+     "detail": "단맛과 가소성을 주는 당알코올"
+    },
+    {
+     "name": "에틸바닐린",
+     "role": "착향제",
+     "detail": "바닐라 향을 내는 착향제"
+    }
+   ]
+  },
+  {
+   "id": "dg-hyeolmax",
+   "name": "혈앤보맥스정",
+   "officialName": "혈앤보맥스정",
+   "itemSeq": "202501857",
+   "code": "HMT120",
+   "spec": "120정(60정/병 × 2)",
+   "form": "정",
+   "category": "digest",
+   "efficacy": "비타민E·B2·B6 보급 — 육체피로, 임신·수유기, 병중·병후, 노년기 / 어깨·목결림, 수족저림·수족냉증, 구내염·피부염 완화",
+   "efficacyFull": "1. 다음 경우의 비타민(E, B 2, B 6 )의 보급\n- 육체피로\n- 임신, 수유기\n- 병중·병후(병을 앓는 동안이나 회복 후)의 체력 저하 시\n- 노년기\n- 이 약에 함유된 비타민 등의 효능·효과는 다음과 같다.\n· 말초혈행장애 및 갱년기시 다음 증상의 완화 : 어깨·목결림, 수족저림·수족냉증(손발이 차가움)\n· 다음 증상의 완화 : 구각염(입꼬리염), 구순염(입술염), 구내염(입안염), 설염(혀염), 습진, 피부염",
+   "usage": "만 15세 이상 및 성인 : 1일 1회, 1회 1정 복용한다.",
+   "key": "마그네슘 250mg + 비타민E·B2·B6·B12·셀레늄 — 혈행 개선",
+   "ingredients": [
+    {
+     "name": "산화마그네슘",
+     "amount": "414.53",
+     "unit": "밀리그램",
+     "note": "마그네슘(으)로서 250.00 밀리그램",
+     "cls": "마그네슘제",
+     "eff": "마그네슘 보급, 근육경련·신경 안정"
+    },
+    {
+     "name": "리보플라빈",
+     "amount": "20",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "비타민B2",
+     "eff": "피부·점막 건강, 구내염·눈의 피로 완화"
+    },
+    {
+     "name": "메코발라민",
+     "amount": "1,000",
+     "unit": "마이크로그램",
+     "note": "",
+     "cls": "비타민B12",
+     "eff": "말초신경 기능 유지, 신경통·빈혈 보조"
+    },
+    {
+     "name": "셀레늄함유건조효모",
+     "amount": "50",
+     "unit": "밀리그램",
+     "note": "셀레늄(으)로서 27 마이크로그램",
+     "cls": "셀레늄 공급원",
+     "eff": "셀레늄 보급, 항산화"
+    },
+    {
+     "name": "피리독신염산염",
+     "amount": "20",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "비타민B6",
+     "eff": "구내염·피부염 개선, 신경 기능 유지"
+    },
+    {
+     "name": "토코페롤아세테이트 2배산",
+     "amount": "200",
+     "unit": "밀리그램",
+     "note": "비타민E(으)로서 100 아이.유",
+     "cls": "비타민E(2배산)",
+     "eff": "항산화, 말초혈행 개선"
+    },
+    {
+     "name": "감마-오리자놀",
+     "amount": "5",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "감마오리자놀",
+     "eff": "혈중 콜레스테롤 저하 작용"
+    }
+   ],
+   "additives": [
+    {
+     "name": "미결정셀룰로오스",
+     "role": "희석제",
+     "detail": "정제 부피를 채우고 결합을 도움"
+    },
+    {
+     "name": "크로스포비돈",
+     "role": "붕해제",
+     "detail": "강한 팽윤으로 정제를 빠르게 붕해"
+    },
+    {
+     "name": "경질무수규산",
+     "role": "유동화제",
+     "detail": "가루가 뭉치지 않게 흐름을 좋게 함"
+    },
+    {
+     "name": "히드록시프로필셀룰로오스",
+     "role": "결합제",
+     "detail": "가루를 뭉치게 하고 피막·점도를 만듦"
+    },
+    {
+     "name": "탭쉴드갈색(29B1093)",
+     "role": "코팅제",
+     "detail": "정제 표면을 덮는 갈색 코팅 프리믹스"
+    },
+    {
+     "name": "스테아르산마그네슘",
+     "role": "활택제",
+     "detail": "타정기와 마찰을 줄여 정제가 잘 빠지게 함"
+    }
+   ]
+  },
+  {
+   "id": "dg-cetoma",
+   "name": "쎄토마연질캡슐",
+   "officialName": "쎄토마연질캡슐",
+   "itemSeq": "199901404",
+   "code": "CEC120",
+   "spec": "(1,288mg × 60C) × 2EA",
+   "form": "연질캡슐",
+   "category": "digest",
+   "efficacy": "노년기 비타민E 보급 / 말초혈행장애·갱년기 증상 완화(어깨·목결림, 수족저림, 수족냉증) / 마그네슘 결핍성 근육경련",
+   "efficacyFull": "- 노년기의 비타민E의 보급\n말초혈행장애 및 갱년기시 다음 증상의 완화\n: 어깨·목결림,수족(손발)저림.수족냉증(손발이 차가움)\n- 마그네슘 결핍으로 인한 근육경련",
+   "usage": "만12세 이상 : 1일 2회, 1회 1캡슐을 복용",
+   "key": "비타민E 500IU + 마그네슘 250mg — 딱 두 성분",
+   "ingredients": [
+    {
+     "name": "토코페롤아세테이트",
+     "amount": "500",
+     "unit": "밀리그램",
+     "note": "비타민E(으)로서 500 아이.유",
+     "cls": "비타민E",
+     "eff": "항산화, 말초혈행 개선"
+    },
+    {
+     "name": "산화마그네슘",
+     "amount": "250",
+     "unit": "밀리그램",
+     "note": "마그네슘으로서 150.8mg",
+     "cls": "마그네슘제",
+     "eff": "마그네슘 보급, 근육경련·신경 안정"
+    }
+   ],
+   "additives": [
+    {
+     "name": "콩기름",
+     "role": "유상기제",
+     "detail": "연질캡슐 내용물의 유상 용매"
+    },
+    {
+     "name": "레시틴",
+     "role": "유화제",
+     "detail": "연질캡슐 내용물의 유화·분산제"
+    },
+    {
+     "name": "중쇄트리글리세리드",
+     "role": "유상기제",
+     "detail": "지용성 성분을 녹이는 중성 지질"
+    },
+    {
+     "name": "적색산화철",
+     "role": "착색제",
+     "detail": "산화철 계열 적색 안료"
+    },
+    {
+     "name": "젤라틴",
+     "role": "캡슐 기제",
+     "detail": "연질캡슐의 껍질을 만드는 기제"
+    },
+    {
+     "name": "소르비톨액(비결정성)",
+     "role": "감미제",
+     "detail": "단맛과 가소성을 주는 당알코올"
+    },
+    {
+     "name": "카르나우바납",
+     "role": "광택제",
+     "detail": "캡슐 표면에 광택과 코팅"
+    },
+    {
+     "name": "농글리세린",
+     "role": "습윤제",
+     "detail": "보습과 점도 조절(가소제)"
+    },
+    {
+     "name": "에틸바닐린",
+     "role": "착향제",
+     "detail": "바닐라 향을 내는 착향제"
+    },
+    {
+     "name": "백납",
+     "role": "광택제",
+     "detail": "캡슐 표면의 광택제"
+    }
+   ]
+  },
+  {
+   "id": "dg-trabutin",
+   "name": "트라부틴정200밀리그램",
+   "officialName": "트라부틴정200밀리그램(트리메부틴말레산염)",
+   "itemSeq": "202400212",
+   "code": "TRT001",
+   "spec": "10T/PTP",
+   "form": "정",
+   "category": "digest",
+   "efficacy": "소화기능이상(복통·소화불량·구역·구토) — 식도역류·열공헤르니아, 위·십이지장염·궤양 / 과민성대장증후군·경련성 결장 / 소아 습관성 구토",
+   "efficacyFull": "1. 주효능 효과\n1) 식도역류 및 열공(구멍)헤르니아(탈장), 위·십이지장염, 위·십이지장궤양에 있어서의 소화기능이상 (복통(배아픔), 소화불량, 구역, 구토)\n2) 과민성대장증후군 및 경련성 결장\n3) 소아 질환 : 습관성 구토, 비감염성 장관통과장애 (변비, 설사)",
+   "usage": "성인 : 트리메부틴말레산염으로서 1회 100-200mg 1일 3회 식전에 경구투여한다(먹는다).\n연령(나이), 증상에 따라 적절히 증감한다.",
+   "key": "트리메부틴말레산염 200mg — 위장 운동을 정상으로 되돌리는 조절제",
+   "ingredients": [
+    {
+     "name": "트리메부틴말레산염",
+     "amount": "200",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "위장운동조절제",
+     "eff": "위·장 운동을 정상화해 복부팽만·소화불량 개선"
+    }
+   ],
+   "additives": [
+    {
+     "name": "스테아르산마그네슘",
+     "role": "활택제",
+     "detail": "타정기와 마찰을 줄여 정제가 잘 빠지게 함"
+    },
+    {
+     "name": "히드록시프로필셀룰로오스",
+     "role": "결합제",
+     "detail": "가루를 뭉치게 하고 피막·점도를 만듦"
+    },
+    {
+     "name": "크로스포비돈",
+     "role": "붕해제",
+     "detail": "강한 팽윤으로 정제를 빠르게 붕해"
+    },
+    {
+     "name": "황색4호",
+     "role": "착색제",
+     "detail": "제품을 노랗게 물들이는 색소"
+    },
+    {
+     "name": "경질무수규산",
+     "role": "유동화제",
+     "detail": "가루가 뭉치지 않게 흐름을 좋게 함"
+    },
+    {
+     "name": "전분글리콜산나트륨",
+     "role": "붕해제",
+     "detail": "물을 만나 부풀어 정제를 빨리 녹임"
+    },
+    {
+     "name": "유당수화물",
+     "role": "희석제",
+     "detail": "정제의 부피를 채우는 대표 부형제"
+    }
+   ]
+  },
+  {
+   "id": "dg-sokpen",
+   "name": "속펜하겐정",
+   "officialName": "속펜하겐정",
+   "itemSeq": "202302185",
+   "code": "SOT011",
+   "spec": "10T",
+   "form": "정",
+   "category": "digest",
+   "efficacy": "위산과다, 속쓰림, 위부불쾌감·팽만감, 식체, 구역·구토, 위통, 신트림, 소화불량, 식욕감퇴, 과식, 소화촉진",
+   "efficacyFull": "위산과다, 속쓰림, 위부불쾌감, 위부팽만감, 식체(위체), 구역, 구토, 위통, 신트림, 소화불량, 식욕감퇴(식욕부진), 과식, 소화촉진, 소화불량으로 인한 위부팽만감",
+   "usage": "성인 1회 2정, 1일 3회 매 식간 복용",
+   "key": "제산(탄산칼슘·탄산수소나트륨·메타규산알루민산마그네슘)+소화효소+트리메부틴+스코폴리아 복합",
+   "ingredients": [
+    {
+     "name": "침강탄산칼슘",
+     "amount": "100",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "제산제(칼슘)",
+     "eff": "위산을 중화"
+    },
+    {
+     "name": "탄산수소나트륨",
+     "amount": "50",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "제산제(중탄산염)",
+     "eff": "위산을 빠르게 중화"
+    },
+    {
+     "name": "트리메부틴말레산염",
+     "amount": "50",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "위장운동조절제",
+     "eff": "위·장 운동을 정상화해 복부팽만·소화불량 개선"
+    },
+    {
+     "name": "메타규산알루민산마그네슘",
+     "amount": "40",
+     "unit": "밀리그램",
+     "note": "(건조물이며) 산화알루미늄으로서 12.92 mg, 산화마그네슘으로서 5.08 mg",
+     "cls": "제산제(알루미늄·마그네슘 복합)",
+     "eff": "위산을 중화"
+    },
+    {
+     "name": "감초가루",
+     "amount": "25",
+     "unit": "밀리그램",
+     "note": "글리시리진산으로서 0.63 mg",
+     "cls": "한약(甘草)",
+     "eff": "진해·거담, 위점막 보호"
+    },
+    {
+     "name": "디아스타제·프로테아제·셀룰라제",
+     "amount": "20",
+     "unit": "밀리그램",
+     "note": "전분당화력(pH 4.5) 278 단위, 단백소화력 (pH 3.0) 170 단위",
+     "cls": "소화효소제",
+     "eff": "전분·단백질·섬유소를 분해해 소화 촉진"
+    },
+    {
+     "name": "리파제",
+     "amount": "7.5",
+     "unit": "밀리그램",
+     "note": "지방소화력(pH 6.0) 45 단위",
+     "cls": "소화효소(지방분해)",
+     "eff": "지방을 분해해 소화 촉진"
+    },
+    {
+     "name": "스코폴리아엑스",
+     "amount": "5",
+     "unit": "밀리그램",
+     "note": "총알칼로이드 [히요스시아민 및 스코폴라민]로서 50 ㎍",
+     "cls": "벨라돈나 엑스(항콜린제)",
+     "eff": "위장 운동·분비를 억제해 복통·설사 완화"
+    }
+   ],
+   "additives": [
+    {
+     "name": "탭쉴드녹색(99G1260)",
+     "role": "코팅제",
+     "detail": "정제 표면을 덮는 녹색 코팅 프리믹스"
+    },
+    {
+     "name": "콜로이드성이산화규소",
+     "role": "유동화제",
+     "detail": "가루의 흐름을 좋게 함"
+    },
+    {
+     "name": "박하유",
+     "role": "청량제",
+     "detail": "멘톨을 함유한 청량·착향 정유"
+    },
+    {
+     "name": "크로스카멜로오스나트륨",
+     "role": "붕해제",
+     "detail": "팽윤해 정제를 붕해시키는 슈퍼붕해제"
+    },
+    {
+     "name": "유당수화물",
+     "role": "희석제",
+     "detail": "정제의 부피를 채우는 대표 부형제"
+    },
+    {
+     "name": "옥수수전분",
+     "role": "희석제",
+     "detail": "부형·붕해를 겸하는 전분"
+    },
+    {
+     "name": "저치환도히드록시프로필셀룰로오스",
+     "role": "결합제",
+     "detail": "직접 타정용 결합제"
+    },
+    {
+     "name": "포비돈",
+     "role": "결합제",
+     "detail": "과립을 뭉치게 하고 액에서는 가용화·현탁을 도움"
+    },
+    {
+     "name": "스테아르산마그네슘",
+     "role": "활택제",
+     "detail": "타정기와 마찰을 줄여 정제가 잘 빠지게 함"
+    }
+   ]
+  },
+  {
+   "id": "dg-magarex",
+   "name": "마가렉스정",
+   "officialName": "마가렉스정",
+   "itemSeq": "202201105",
+   "code": "MRT001",
+   "spec": "470mg × 10T",
+   "form": "정",
+   "category": "digest",
+   "efficacy": "설사, 복통을 수반하는 설사, 체함, 묽은 변, 토사",
+   "efficacyFull": "설사, 복통(배아픔)을 수반하는 설사, 체함, 묽은 변, 토사",
+   "usage": "만 15세 이상 및 성인 : 1일 3회, 1회 2정을 식후에 복용한다. 복용간격은 4시간 이상으로 한다.",
+   "key": "비스무트(수렴)+베르베린(항균)+아크리놀+스코폴리아+유산균 5중 설사 처방",
+   "ingredients": [
+    {
+     "name": "비스무트차질산염",
+     "amount": "100",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "장점막 수렴·보호제",
+     "eff": "장 점막을 보호·수렴해 설사 완화"
+    },
+    {
+     "name": "스코폴리아엑스",
+     "amount": "5",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "벨라돈나 엑스(항콜린제)",
+     "eff": "위장 운동·분비를 억제해 복통·설사 완화"
+    },
+    {
+     "name": "아크리놀수화물",
+     "amount": "10",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "아크리놀(수렴·항균)",
+     "eff": "장 점막 수렴·항균으로 설사 완화"
+    },
+    {
+     "name": "베르베린염화물수화물",
+     "amount": "20",
+     "unit": "밀리그램",
+     "note": "",
+     "cls": "베르베린(항균 알칼로이드)",
+     "eff": "장내 세균 억제로 설사·복통 완화"
+    },
+    {
+     "name": "락토바실루스스포로게네스균",
+     "amount": "5",
+     "unit": "밀리그램",
+     "note": "1.0 × 10^7 개 이상",
+     "cls": "정장 유산균",
+     "eff": "장내 균총을 정상화해 설사 완화"
+    }
+   ],
+   "additives": [
+    {
+     "name": "미결정셀룰로오스",
+     "role": "희석제",
+     "detail": "정제 부피를 채우고 결합을 도움"
+    },
+    {
+     "name": "황색4호",
+     "role": "착색제",
+     "detail": "제품을 노랗게 물들이는 색소"
+    },
+    {
+     "name": "히드록시프로필셀룰로오스",
+     "role": "결합제",
+     "detail": "가루를 뭉치게 하고 피막·점도를 만듦"
+    },
+    {
+     "name": "히프로멜로오스",
+     "role": "코팅제",
+     "detail": "정제 표면을 덮는 피막 형성제"
+    },
+    {
+     "name": "폴리에틸렌글리콜 6000",
+     "role": "코팅제",
+     "detail": "피막 형성과 윤기를 주는 고체 PEG"
+    },
+    {
+     "name": "전분글리콜산나트륨",
+     "role": "붕해제",
+     "detail": "물을 만나 부풀어 정제를 빨리 녹임"
+    },
+    {
+     "name": "스테아르산마그네슘",
+     "role": "활택제",
+     "detail": "타정기와 마찰을 줄여 정제가 잘 빠지게 함"
+    },
+    {
+     "name": "이산화규소",
+     "role": "유동화제",
+     "detail": "가루의 흐름을 좋게 함"
+    },
+    {
+     "name": "크로스카르멜로오스나트륨",
+     "role": "붕해제",
+     "detail": "팽윤해 정제를 붕해시키는 슈퍼붕해제"
+    },
+    {
+     "name": "유당수화물",
+     "role": "희석제",
+     "detail": "정제의 부피를 채우는 대표 부형제"
+    },
+    {
+     "name": "탤크",
+     "role": "활택제",
+     "detail": "마찰을 줄이는 활택·부형제"
+    },
+    {
+     "name": "산화티탄",
+     "role": "차광제",
+     "detail": "빛을 막고 하얀 색을 내는 안료"
+    }
+   ]
+  }
+ ]
+}
+</script>
+
+<script>
+(function(){
+"use strict";
+
+/* ================= data ================= */
+const DATA = JSON.parse(document.getElementById('data').textContent);
+const DRUGS = DATA.drugs;
+const CATS  = DATA.categories;
+const CAT   = {};
+CATS.forEach(c => CAT[c.id] = c);
+const BYID = {};
+DRUGS.forEach(d => BYID[d.id] = d);
+
+/* ================= utils ================= */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.prototype.slice.call((r || document).querySelectorAll(s));
+const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+const UNIT = {'밀리그램':'mg','그램':'g','마이크로그램':'μg','아이.유':'IU','밀리리터':'mL'};
+function amt(i){
+  if (!i.amount) return '';
+  let raw = String(i.amount).replace(/,/g, '');
+  let n = parseFloat(raw);
+  let s = isNaN(n) ? i.amount : String(Math.round(n * 1000) / 1000);
+  let u = UNIT[i.unit] || i.unit || '';
+  return s + u;
+}
+function nf(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+
+/* ================= storage ================= */
+const store = {
+  get(k){ try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v){ try { localStorage.setItem(k, v); } catch (e) {} },
+  del(k){ try { localStorage.removeItem(k); } catch (e) {} },
+  wrongKeys(){
+    const out = [];
+    try {
+      for (let i = 0; i < localStorage.length; i++){
+        const k = localStorage.key(i);
+        if (k && k.indexOf('wrong_') === 0) out.push(k);
+      }
+    } catch (e) {}
+    return out;
+  }
+};
+const knownKey = id => 'study_known_' + id;
+const confKey  = id => 'study_confuse_' + id;
+const isKnown  = id => store.get(knownKey(id)) === '1';
+const isConf   = id => store.get(confKey(id)) === '1';
+function setKnown(id, on){ on ? store.set(knownKey(id), '1') : store.del(knownKey(id)); syncKnown(); }
+function setConf(id, on){ on ? store.set(confKey(id), '1') : store.del(confKey(id)); }
+function syncKnown(){
+  const n = DRUGS.filter(d => isKnown(d.id)).length;
+  $('#knownCount').textContent = n;
+}
+function wrongCount(){ return store.wrongKeys().length; }
+function saveWrong(q){ store.set('wrong_' + q.qid, JSON.stringify(q)); refreshWrongBadge(); }
+function clearWrong(qid){ store.del('wrong_' + qid); refreshWrongBadge(); }
+function hasWrong(qid){ return store.get('wrong_' + qid) != null; }
+function refreshWrongBadge(){
+  const n = wrongCount();
+  const b = $('#wrongBadge');
+  if (b) b.textContent = n ? n : '';
+  if (b && n) b.style.cssText = 'font-family:"JetBrains Mono",monospace;color:var(--red)';
+}
+
+/* ================= theme ================= */
+(function theme(){
+  const saved = (function(){ try { return sessionStorage.getItem('ui_theme'); } catch (e) { return null; } })();
+  if (saved) document.documentElement.setAttribute('data-theme', saved);
+  const btn = $('#themeBtn');
+  const paint = () => {
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark' ||
+      (!document.documentElement.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    btn.innerHTML = dark
+      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 13.5A8 8 0 0110.5 4a8.2 8.2 0 100 16 8 8 0 009.5-6.5z"/></svg>'
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/></svg>';
+  };
+  paint();
+  btn.addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme');
+    const dark = cur ? cur === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const next = dark ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { sessionStorage.setItem('ui_theme', next); } catch (e) {}
+    paint();
+  });
+})();
+
+/* ================= tabs ================= */
+const VIEWS = { cards: '#view-cards', ingr: '#view-ingr', eff: '#view-eff', match: '#view-match', note: '#view-note' };
+let curTab = 'cards';
+function goto(tab){
+  curTab = tab;
+  Object.keys(VIEWS).forEach(k => $(VIEWS[k]).classList.toggle('on', k === tab));
+  $$('.tab').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+  try { sessionStorage.setItem('ui_tab', tab); } catch (e) {}
+  if (tab === 'ingr' && !ingrQ) newIngr();
+  if (tab === 'eff' && !effQ) newEff();
+  if (tab === 'match') { if (!matchRound) newMatch(); else requestAnimationFrame(drawLines); }
+  if (tab === 'note' && noteMode === 'add' && !addQ) newAdd();
+  if (tab === 'note' && noteMode === 'wrong') renderWrong();
+  window.scrollTo(0, 0);
+}
+$$('.tab').forEach(b => b.addEventListener('click', () => goto(b.dataset.tab)));
+
+/* ================= 1. 도감 ================= */
+let filter = 'all';
+let query = '';
+
+function buildFilters(){
+  const host = $('#filters');
+  const items = [{ id: 'all', label: '전체' }]
+    .concat(CATS.map(c => ({ id: c.id, label: c.short })))
+    .concat([{ id: '_known', label: '암기 완료' }, { id: '_conf', label: '헷갈림' }]);
+  host.innerHTML = items.map(i =>
+    '<button class="fchip' + (i.id === filter ? ' on' : '') + '" data-f="' + i.id + '">' + esc(i.label) + '</button>'
+  ).join('');
+  $$('.fchip', host).forEach(b => b.addEventListener('click', () => {
+    filter = b.dataset.f; buildFilters(); renderCards();
+  }));
+}
+
+function matchDrug(d){
+  if (filter === '_known' && !isKnown(d.id)) return false;
+  if (filter === '_conf' && !isConf(d.id)) return false;
+  if (filter !== 'all' && filter !== '_known' && filter !== '_conf' && d.category !== filter) return false;
+  if (!query) return true;
+  const hay = (d.name + ' ' + d.officialName + ' ' + d.efficacy + ' ' +
+    d.ingredients.map(i => i.name).join(' ') + ' ' + d.additives.map(a => a.name).join(' ')).toLowerCase();
+  return hay.indexOf(query) !== -1;
+}
+
+function pillList(d){
+  return d.ingredients.map(i =>
+    '<span class="pill"><i></i><span>' + esc(i.name) + '</span><b>' + esc(amt(i)) + '</b></span>'
+  ).join('');
+}
+
+function cardHTML(d){
+  const c = CAT[d.category];
+  const back = []
+    .concat(['<div class="sec-t">효능·효과</div><p class="eff">' + esc(d.efficacy) + '</p>',
+             '<details class="fold"><summary>허가정보 원문 보기</summary><p class="eff-full">' + esc(d.efficacyFull) + '</p></details>'])
+    .concat(['<div class="sec-t">주성분</div><ul class="ilist">' + d.ingredients.map(i =>
+        '<li><span class="amt">' + esc(amt(i)) + '</span><span><b>' + esc(i.name) + '</b>' +
+        (i.cls ? '<span class="cls">' + esc(i.cls) + ' · ' + esc(i.eff) + '</span>' : '') + '</span></li>').join('') + '</ul>'])
+    .concat(['<div class="sec-t">첨가제 역할</div><ul class="alist">' + d.additives.map(a =>
+        '<li><span class="ar">' + esc(a.role) + '</span><span class="an">' + esc(a.name) + '</span></li>').join('') + '</ul>'])
+    .concat(['<div class="keyline">' + esc(d.key) + '</div>'])
+    .concat(d.usage ? ['<details class="fold" style="margin-top:10px"><summary>용법·용량</summary><p class="eff-full">' + esc(d.usage) + '</p></details>'] : []);
+
+  return '' +
+  '<article class="dcard cat-' + d.category + (isKnown(d.id) ? ' known' : '') + (isConf(d.id) ? ' confused' : '') + '" data-id="' + d.id + '" style="--cat:var(--cat-' + d.category + ')">' +
+    '<div class="dcard-inner">' +
+      '<div class="face front">' +
+        '<div class="fbar"></div>' +
+        '<div class="fin">' +
+          '<div class="fhead"><span class="badge">' + esc(c.short) + '</span>' +
+            '<span class="mark ok">암기</span><span class="mark conf">헷갈림</span>' +
+            '<span class="fspec mono">' + esc(d.spec) + '</span></div>' +
+          '<h3 class="dname">' + esc(d.name) +
+            (d.officialName !== d.name ? '<small>허가명 ' + esc(d.officialName) + '</small>' : '') + '</h3>' +
+          '<p class="dkey">' + esc(d.key) + '</p>' +
+          '<div class="pills">' + pillList(d) + '</div>' +
+        '</div>' +
+        '<div class="hint">↻ 탭하면 효능·첨가제 역할</div>' +
+      '</div>' +
+      '<div class="face back">' +
+        '<div class="fbar"></div>' +
+        '<div class="fhead"><span class="badge">' + esc(c.short) + '</span><span class="fspec mono">' + esc(d.code) + '</span></div>' +
+        '<h3 class="dname" style="font-size:15px">' + esc(d.name) + '</h3>' +
+        back.join('') +
+      '</div>' +
+    '</div>' +
+    '<div class="dfoot">' +
+      '<button class="tbtn' + (isKnown(d.id) ? ' on' : '') + '" data-act="known">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg>암기 완료</button>' +
+      '<button class="tbtn conf' + (isConf(d.id) ? ' on' : '') + '" data-act="conf">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 6v7M12 17.5v.5"/></svg>헷갈림</button>' +
+    '</div>' +
+  '</article>';
+}
+
+function layoutCards(){
+  const wide = window.matchMedia('(min-width: 760px)').matches;
+  $$('.dcard').forEach(card => {
+    const front = $('.face.front', card);
+    const inner = $('.dcard-inner', card);
+    if (!front || !inner) return;
+    inner.style.height = '';                 // 측정을 위해 초기화
+    const fin = $('.fin', card);
+    const hint = $('.hint', card);
+    if (!fin) return;
+    const need = fin.offsetHeight + (hint ? hint.offsetHeight : 0) + 30;
+    const h = Math.max(wide ? 250 : 236, Math.min(need, 430));
+    inner.style.height = h + 'px';
+  });
+}
+
+function renderCards(){
+  const list = DRUGS.filter(matchDrug);
+  $('#cardGrid').innerHTML = list.map(cardHTML).join('');
+  $('#countText').textContent = list.length + '품목';
+
+  layoutCards();
+  $$('.dcard').forEach(card => {
+    const d = BYID[card.dataset.id];
+    ['front', 'back'].forEach(f => {
+      const face = $('.face.' + f, card);
+      face.addEventListener('click', e => {
+        if (e.target.closest('a')) return;
+        card.classList.toggle('flip');
+      });
+    });
+    $('[data-act="known"]', card).addEventListener('click', e => {
+      e.stopPropagation();
+      const on = !isKnown(d.id);
+      setKnown(d.id, on);
+      card.classList.toggle('known', on);
+      $('[data-act="known"]', card).classList.toggle('on', on);
+    });
+    $('[data-act="conf"]', card).addEventListener('click', e => {
+      e.stopPropagation();
+      const on = !isConf(d.id);
+      setConf(d.id, on);
+      card.classList.toggle('confused', on);
+      $('[data-act="conf"]', card).classList.toggle('on', on);
+    });
+  });
+  syncKnown();
+}
+
+$('#searchInput').addEventListener('input', e => { query = e.target.value.trim().toLowerCase(); renderCards(); });
+
+/* ================= 공통 문제 카드 ================= */
+/* q = {t, qid, drugId, options, answerIdx | answers, stem, title, sub, explain, tagLabel} */
+function renderQuestion(host, q, opts){
+  opts = opts || {};
+  const single = q.t !== 'ing';
+  const box = el('div', 'qcard');
+  let picked = single ? -1 : [];
+  let graded = false;
+
+  box.innerHTML =
+    '<div class="qtag">' + esc(q.tagLabel) + '</div>' +
+    '<div class="qtitle">' + esc(q.title) + '</div>' +
+    '<div class="qsub">' + esc(q.sub || '') + '</div>' +
+    '<div class="qstem">' + q.stem + '</div>' +
+    '<div class="opts"></div>' +
+    '<div class="feedback"></div>' +
+    '<div class="actions"><button class="btn act-check">채점하기</button></div>' +
+    '<div class="qfoot"><span class="qmeta">' + esc(q.meta || '') + '</span><button class="btn ghost act-next" style="flex:0 0 auto;padding:8px 14px;font-size:12.5px">다음 문제</button></div>';
+
+  const optsHost = $('.opts', box);
+  const fb = $('.feedback', box);
+  const checkBtn = $('.act-check', box);
+
+  q.options.forEach((o, i) => {
+    const label = typeof o === 'string' ? o : o.label;
+    const b = el('button', 'opt');
+    b.innerHTML = '<span class="box' + (single ? ' rd' : '') + '"></span><span>' + esc(label) + '</span>';
+    b.addEventListener('click', () => {
+      if (graded) return;
+      if (single){
+        picked = i;
+        $$('.opt', optsHost).forEach((n, k) => n.classList.toggle('sel', k === i));
+      } else {
+        const at = picked.indexOf(i);
+        if (at >= 0) picked.splice(at, 1); else picked.push(i);
+        b.classList.toggle('sel');
+      }
+      checkBtn.disabled = single ? picked < 0 : picked.length === 0;
+    });
+    optsHost.appendChild(b);
+  });
+  checkBtn.disabled = true;
+
+  checkBtn.addEventListener('click', () => {
+    if (graded) return;
+    graded = true;
+    checkBtn.style.display = 'none';
+    let ok = false;
+    if (single){
+      ok = picked === q.answerIdx;
+      $$('.opt', optsHost).forEach((n, k) => {
+        n.disabled = true;
+        if (k === q.answerIdx) n.classList.add('right');
+        else if (k === picked) n.classList.add('wrong');
+        else n.classList.add('dim');
+        n.classList.remove('sel');
+      });
+    } else {
+      const answers = q.options.map((o, k) => (o.ok ? k : -1)).filter(k => k >= 0);
+      ok = answers.length === picked.length && answers.every(a => picked.indexOf(a) >= 0);
+      $$('.opt', optsHost).forEach((n, k) => {
+        n.disabled = true;
+        n.classList.remove('sel');
+        const isAns = answers.indexOf(k) >= 0;
+        const chose = picked.indexOf(k) >= 0;
+        if (isAns) n.classList.add('right');
+        else if (chose) n.classList.add('wrong');
+        else n.classList.add('dim');
+        if (!isAns && !chose) n.classList.add('dim');
+      });
+    }
+    fb.className = 'feedback on ' + (ok ? 'ok' : 'no');
+    fb.innerHTML = '<div class="fb-head">' + (ok ? '정답' : '오답') + '</div>' +
+      '<div class="fb-body">' + q.explain + '</div>';
+
+    if (ok) { if (hasWrong(q.qid)) clearWrong(q.qid); }
+    else { saveWrong(snapshot(q)); }
+    if (opts.onResult) opts.onResult(ok, q);
+  });
+
+  $('.act-next', box).addEventListener('click', () => { if (opts.onNext) opts.onNext(); });
+  if (opts.hideNext) $('.act-next', box).style.display = 'none';
+  host.appendChild(box);
+  return box;
+}
+
+/* 문제를 오답노트에 다시 그릴 수 있게 직렬화 (함수 제외) */
+function snapshot(q){ return JSON.parse(JSON.stringify(q)); }
+
+function drugStem(d){
+  const parts = d.ingredients.map(i => esc(i.name) + (amt(i) ? ' <span class="mono">' + esc(amt(i)) + '</span>' : ''));
+  if (parts.length <= 4) return parts.join(' + ');
+  return parts.slice(0, 3).join(' + ') + ' <span class="mono">외 ' + (parts.length - 3) + '종</span>';
+}
+
+/* ================= 2. 주성분 모두 고르기 ================= */
+let ingrQ = null;
+function makeIngrQ(){
+  const d = pick(DRUGS);
+  const correct = shuffle(d.ingredients).slice(0, Math.min(3, d.ingredients.length));
+  const correctSet = {};
+  d.ingredients.forEach(i => correctSet[i.name] = 1);
+  const seen = {};
+  const pool = [];
+  DRUGS.forEach(x => { if (x.id !== d.id) x.ingredients.forEach(i => {
+    if (!correctSet[i.name] && !seen[i.name]) { seen[i.name] = 1; pool.push(i.name); }
+  }); });
+  const total = Math.max(5, Math.min(6, correct.length + 5));
+  const distN = Math.max(2, total - correct.length);
+  const distract = shuffle(pool).slice(0, distN);
+  const options = shuffle(correct.map(c => ({ label: c.name, ok: true }))
+    .concat(distract.map(n => ({ label: n, ok: false }))));
+
+  const explain = '<b>' + esc(d.name) + '</b>의 주성분은 모두 ' + d.ingredients.length + '개입니다.<br>' +
+    d.ingredients.map(i => '· ' + esc(i.name) + (amt(i) ? ' ' + esc(amt(i)) : '') + (i.cls ? ' <span class="mono">(' + esc(i.cls) + ')</span>' : '')).join('<br>') +
+    (d.ingredients.length > correct.length ? '<br><span class="mono">보기에는 이 중 ' + correct.length + '개만 나왔어요.</span>' : '');
+
+  return {
+    t: 'ing', qid: 'ing:' + d.id, drugId: d.id,
+    tagLabel: '주성분 모두 고르기',
+    title: '이 품목의 주성분을 모두 고르세요',
+    sub: '복합제는 하나라도 빠지면 오답',
+    stem: '<span class="badge" style="--cat:var(--cat-' + d.category + ');margin-right:6px">' + esc(CAT[d.category].short) + '</span>' +
+          esc(d.name) + '<br><span class="mono" style="font-weight:500">' + esc(d.spec) + '</span>',
+    options, explain,
+    meta: d.ingredients.length + '성분 중 ' + correct.length + '개가 정답'
+  };
+}
+function newIngr(){
+  const host = $('#ingrHost');
+  host.innerHTML = '';
+  ingrQ = makeIngrQ();
+  renderQuestion(host, ingrQ, { onNext: newIngr });
+}
+
+/* ================= 3. 효능 4지선다 ================= */
+let effQ = null;
+function makeEffQ(){
+  const d = pick(DRUGS);
+  const fam = s => String(s).split('—')[0].trim();          // 같은 계열(감기 제증상 완화 등)은 보기에서 제외
+  const flat = s => String(s).replace(/\s+/g, '');
+  const seen = {}; seen[d.efficacy] = 1;
+  const strict = [], loose = [];
+  shuffle(DRUGS).forEach(x => {
+    if (x.id === d.id) return;
+    if (flat(x.efficacyFull) === flat(d.efficacyFull)) return;   // 허가정보 효능 문구가 같은 품목
+    if (seen[x.efficacy]) return;
+    seen[x.efficacy] = 1;
+    (fam(x.efficacy) === fam(d.efficacy) ? loose : strict).push(x.efficacy);
+  });
+  const pool = strict.length >= 3 ? strict : strict.concat(loose);
+  const distract = pool.slice(0, 3);
+  const options = shuffle([d.efficacy].concat(distract));
+  const answerIdx = options.indexOf(d.efficacy);
+  const explain = '<b>' + esc(d.name) + '</b> — ' + esc(d.efficacy) + '<br>' +
+    d.ingredients.slice(0, 4).map(i => '· ' + esc(i.name) + ' <span class="mono">' + esc(i.cls || '') + '</span>').join('<br>');
+  return {
+    t: 'eff', qid: 'eff:' + d.id, drugId: d.id,
+    tagLabel: '성분 → 효능·효과',
+    title: '이 성분 조합의 효능·효과는?',
+    sub: '품목명은 정답 확인 후에 나옵니다',
+    stem: drugStem(d),
+    options, answerIdx, explain,
+    meta: d.ingredients.length + '성분'
+  };
+}
+function newEff(){
+  const host = $('#effHost');
+  host.innerHTML = '';
+  effQ = makeEffQ();
+  renderQuestion(host, effQ, { onNext: newEff });
+}
+
+/* ================= 4. 잇기 ================= */
+const LINE_COLORS = ['#14654a', '#c2410c', '#1d4ed8', '#a16207', '#7e22ce', '#b91c1c'];
+let matchRound = null;
+
+function makePair(d, mode){
+  if (mode === 'name-ingr'){
+    return { key: d.id, left: d.name, right: d.ingredients.length === 1
+      ? d.ingredients[0].name
+      : d.ingredients[0].name + ' 외 ' + (d.ingredients.length - 1) + '종' };
+  }
+  return { key: d.id, left: d.ingredients.length === 1
+      ? d.ingredients[0].name
+      : d.ingredients[0].name + ' 외 ' + (d.ingredients.length - 1) + '종',
+    right: d.efficacy };
+}
+
+function newMatch(){
+  const mode = Math.random() < 0.5 ? 'name-ingr' : 'ingr-eff';
+  const fam = s => String(s).split('—')[0].trim();
+  const chosen = [], usedR = {}, usedF = {};
+  for (const d of shuffle(DRUGS)){
+    const p = makePair(d, mode);
+    if (usedR[p.right]) continue;                                  // 오른쪽 문구가 겹치면 제외
+    if (mode === 'ingr-eff' && usedF[fam(d.efficacy)]) continue;   // 같은 효능 계열끼리는 제외
+    usedR[p.right] = 1; usedF[fam(d.efficacy)] = 1; chosen.push(d);
+    if (chosen.length === 4) break;
+  }
+  if (chosen.length < 4) chosen.push.apply(chosen, shuffle(DRUGS).filter(d => chosen.indexOf(d) < 0).slice(0, 4 - chosen.length));
+  const pairs = chosen.map(d => makePair(d, mode));
+  matchRound = {
+    mode, pairs,
+    left: shuffle(pairs.map((p, i) => ({ i, id: p.key, text: p.left }))),
+    right: shuffle(pairs.map((p, i) => ({ i, id: p.key, text: p.right }))),
+    matched: {}, sel: null, wrong: 0
+  };
+  $('#matchTag').textContent = mode === 'name-ingr' ? '품목 ↔ 주성분' : '성분 ↔ 효능·효과';
+  $('#matchSub').textContent = mode === 'name-ingr'
+    ? '품목명과 그 주성분을 연결하세요'
+    : '성분(조합)과 효능·효과를 연결하세요';
+  paintMatch();
+}
+
+function paintMatch(){
+  const L = $('#mLeft'), R = $('#mRight');
+  L.innerHTML = matchRound.left.map((x, idx) =>
+    '<button class="mitem' + (matchRound.matched[x.i] !== undefined ? ' done' : '') + (matchRound.sel === 'l' + idx ? ' sel' : '') +
+    '" data-side="l" data-idx="' + idx + '">' + esc(x.text) + '</button>').join('');
+  R.innerHTML = matchRound.right.map((x, idx) =>
+    '<button class="mitem' + (matchRound.matched[x.i] !== undefined ? ' done' : '') + (matchRound.sel === 'r' + idx ? ' sel' : '') +
+    '" data-side="r" data-idx="' + idx + '">' + esc(x.text) + '</button>').join('');
+  $$('.mitem', L).forEach(b => b.addEventListener('click', () => onMatchClick('l', +b.dataset.idx)));
+  $$('.mitem', R).forEach(b => b.addEventListener('click', () => onMatchClick('r', +b.dataset.idx)));
+  requestAnimationFrame(drawLines);
+  const done = Object.keys(matchRound.matched).length;
+  $('#matchWin').classList.toggle('on', done === 4);
+  if (done === 4){
+    $('#matchWinSub').textContent = matchRound.wrong === 0 ? '완벽해요 · 한 번 더?' : '다시 한 번 돌려볼까요';
+  }
+}
+
+function onMatchClick(side, idx){
+  const arr = side === 'l' ? matchRound.left : matchRound.right;
+  if (matchRound.matched[arr[idx].i] != null) return;   // 이미 연결된 카드
+  const cur = matchRound.sel;
+  if (cur && cur[0] === side){ matchRound.sel = null; paintMatch(); return; }
+  if (!cur){ matchRound.sel = side + idx; paintMatch(); return; }
+  const leftIdx  = side === 'l' ? idx : +cur.slice(1);
+  const rightIdx = side === 'r' ? idx : +cur.slice(1);
+  const l = matchRound.left[leftIdx], r = matchRound.right[rightIdx];
+  if (l.i === r.i){
+    matchRound.matched[l.i] = rightIdx;
+    matchRound.sel = null;
+    paintMatch();
+  } else {
+    matchRound.wrong++;
+    const d = BYID[l.id];
+    saveWrong({ t: 'match', qid: 'match:' + l.id, drugId: l.id, tagLabel: '잇기', label: d ? d.name : l.text });
+    const badEl = $('.mitem[data-side="' + side + '"][data-idx="' + idx + '"]');
+    if (badEl){ badEl.classList.add('bad'); setTimeout(() => badEl.classList.remove('bad'), 320); }
+    matchRound.sel = null;
+    setTimeout(paintMatch, 190);
+  }
+}
+
+function drawLines(){
+  const svg = $('#matchSvg'), board = $('#matchBoard');
+  if (!svg || !board || !matchRound) return;
+  const bb = board.getBoundingClientRect();
+  svg.setAttribute('viewBox', '0 0 ' + bb.width + ' ' + bb.height);
+  svg.innerHTML = '';
+  Object.keys(matchRound.matched).forEach(key => {
+    const li = matchRound.left.findIndex(x => String(x.i) === String(key));
+    const rightIdx = matchRound.matched[key];
+    const le = $('.mitem[data-side="l"][data-idx="' + li + '"]');
+    const re = $('.mitem[data-side="r"][data-idx="' + rightIdx + '"]');
+    if (!le || !re) return;
+    const a = le.getBoundingClientRect(), b = re.getBoundingClientRect();
+    const x1 = a.right - bb.left, y1 = a.top + a.height / 2 - bb.top;
+    const x2 = b.left - bb.left, y2 = b.top + b.height / 2 - bb.top;
+    const color = LINE_COLORS[Number(key) % LINE_COLORS.length];
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    const mx = (x1 + x2) / 2;
+    path.setAttribute('d', 'M' + x1 + ' ' + y1 + ' C' + mx + ' ' + y1 + ' ' + mx + ' ' + y2 + ' ' + x2 + ' ' + y2);
+    path.setAttribute('stroke', color);
+    path.setAttribute('stroke-width', '2.4');
+    path.setAttribute('fill', 'none');
+    path.setAttribute('stroke-linecap', 'round');
+    path.setAttribute('opacity', '.85');
+    svg.appendChild(path);
+    [[x1, y1], [x2, y2]].forEach(p => {
+      const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      c.setAttribute('cx', p[0]); c.setAttribute('cy', p[1]); c.setAttribute('r', '3.4');
+      c.setAttribute('fill', color);
+      svg.appendChild(c);
+    });
+  });
+}
+let rzT = 0;
+window.addEventListener('resize', () => {
+  requestAnimationFrame(drawLines);
+  clearTimeout(rzT);
+  rzT = setTimeout(() => { if (curTab === 'cards') layoutCards(); }, 180);
+});
+$('#matchNext').addEventListener('click', () => { newMatch(); });
+$('#matchReset').addEventListener('click', () => {
+  if (!matchRound) return;
+  matchRound.matched = {}; matchRound.sel = null; matchRound.wrong = 0;
+  paintMatch();
+});
+
+/* ================= 5. 첨가제 / 오답노트 ================= */
+let noteMode = 'add';
+let addQ = null;
+
+const ALL_ROLES = (function(){
+  const s = {};
+  DRUGS.forEach(d => d.additives.forEach(a => { if (a.role) s[a.role] = 1; }));
+  return Object.keys(s);
+})();
+
+function makeAddQ(){
+  const cands = [];
+  DRUGS.forEach(d => d.additives.forEach(a => { if (a.role) cands.push({ d, a }); }));
+  const { d, a } = pick(cands);
+  const others = shuffle(ALL_ROLES.filter(r => r !== a.role)).slice(0, 3);
+  const options = shuffle([a.role].concat(others));
+  const sameAdd = [];
+  DRUGS.forEach(x => { if (x.id !== d.id) x.additives.forEach(b => { if (b.name === a.name && sameAdd.indexOf(x.name) < 0) sameAdd.push(x.name); }); });
+  const explain = '<b>' + esc(a.name) + '</b> — ' + esc(a.role) + '<br>' + esc(a.detail || '') +
+    '<br><span class="mono">예: ' + esc(d.name) + (sameAdd.length ? ' / ' + esc(sameAdd.slice(0, 2).join(', ')) : '') + '</span>';
+  return {
+    t: 'add', qid: 'add:' + a.name, drugId: d.id, addName: a.name,
+    tagLabel: '첨가제 역할',
+    title: '이 첨가제의 제제학적 역할은?',
+    sub: '제품에 들어가는 부형·보조 성분',
+    stem: esc(a.name),
+    options, answerIdx: options.indexOf(a.role), explain,
+    meta: '등장 제품 ' + (1 + sameAdd.length) + '곳'
+  };
+}
+function newAdd(){
+  const host = $('#addHost');
+  host.innerHTML = '';
+  addQ = makeAddQ();
+  renderQuestion(host, addQ, { onNext: newAdd });
+}
+
+function renderWrong(){
+  const host = $('#wrongHost');
+  const keys = store.wrongKeys().sort();
+  const rows = [];
+  keys.forEach(k => {
+    let q = null;
+    try { q = JSON.parse(store.get(k)); } catch (e) { return; }
+    if (!q) return;
+    if (q.t === 'match'){
+      const d = BYID[q.drugId];
+      rows.push({ k, t: '잇기', label: d ? d.name : q.drugId, sub: d ? d.efficacy : '', q });
+    } else if (q.t === 'ing'){
+      const d = BYID[q.drugId];
+      rows.push({ k, t: '성분', label: d ? d.name : q.drugId, sub: '주성분 ' + (d ? d.ingredients.length : '?') + '개 모두 고르기', q });
+    } else if (q.t === 'eff'){
+      const d = BYID[q.drugId];
+      rows.push({ k, t: '효능', label: d ? d.name : q.drugId, sub: d ? d.efficacy : '', q });
+    } else {
+      rows.push({ k, t: '첨가제', label: q.addName || q.qid, sub: '제제학적 역할 맞히기', q });
+    }
+  });
+
+  if (!rows.length){
+    host.innerHTML = '<div class="empty">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 4.5h14v11l-4.5 4.5H5z"/><path d="M14.5 20v-4.5H19M8.5 9h7M8.5 12.5h4"/></svg>' +
+      '<div>아직 틀린 문제가 없어요.<br>성분·효능·첨가제 퀴즈에서 틀리면<br>여기에 자동으로 모입니다.</div></div>';
+    return;
+  }
+
+  host.innerHTML = '<div class="qsub" style="margin:0 0 10px;display:flex;align-items:center;gap:8px">' +
+    '<span>틀린 문제 ' + rows.length + '개 · 맞히면 목록에서 사라져요</span>' +
+    '<button class="wgo" id="wrongRefresh" style="margin-left:auto;font-size:11.5px;padding:5px 9px">목록 새로고침</button></div>' +
+    '<div class="wlist">' + rows.map((r, i) =>
+      '<div class="witem"><span class="wt">' + esc(r.t) + '</span>' +
+      '<div class="wl">' + esc(r.label) + '<small>' + esc(r.sub) + '</small></div>' +
+      '<button class="wgo" data-i="' + i + '">다시 풀기</button></div>').join('') + '</div>' +
+    '<div id="wrongSolve" style="margin-top:14px"></div>';
+
+  $('#wrongRefresh', host).addEventListener('click', renderWrong);
+  $$('.wgo[data-i]', host).forEach(b => b.addEventListener('click', () => {
+    const r = rows[+b.dataset.i];
+    const box = $('#wrongSolve');
+    box.innerHTML = '';
+    if (r.q.t === 'match'){
+      const d = BYID[r.q.drugId];
+      if (!d) return;
+      box.innerHTML = '<div class="qsub" style="margin-bottom:8px">"' + esc(d.name) + '"의 주성분 — ' +
+        d.ingredients.map(i => esc(i.name)).join(', ') + '</div>';
+      // 잇기 오답은 성분 문제로 복습
+      const q2 = makeIngrQFor(d);
+      q2.qid = 'match:' + d.id;
+      renderQuestion(box, q2, { onNext: () => { renderWrong(); }, hideNext: true });
+    } else {
+      renderQuestion(box, r.q, { onNext: () => renderWrong(), hideNext: true });
+    }
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }));
+
+}
+
+function makeIngrQFor(d){
+  const correct = shuffle(d.ingredients).slice(0, Math.min(3, d.ingredients.length));
+  const correctSet = {}; d.ingredients.forEach(i => correctSet[i.name] = 1);
+  const seen = {}; const pool = [];
+  DRUGS.forEach(x => { if (x.id !== d.id) x.ingredients.forEach(i => {
+    if (!correctSet[i.name] && !seen[i.name]) { seen[i.name] = 1; pool.push(i.name); }
+  }); });
+  const distN = Math.max(2, 6 - correct.length);
+  const distract = shuffle(pool).slice(0, distN);
+  const options = shuffle(correct.map(c => ({ label: c.name, ok: true }))
+    .concat(distract.map(n => ({ label: n, ok: false }))));
+  return {
+    t: 'ing', qid: 'ing:' + d.id, drugId: d.id, tagLabel: '주성분 모두 고르기',
+    title: '이 품목의 주성분을 모두 고르세요', sub: '복합제는 하나라도 빠지면 오답',
+    stem: '<span class="badge" style="--cat:var(--cat-' + d.category + ');margin-right:6px">' + esc(CAT[d.category].short) + '</span>' + esc(d.name),
+    options,
+    explain: '<b>' + esc(d.name) + '</b>의 주성분은 모두 ' + d.ingredients.length + '개입니다.<br>' +
+      d.ingredients.map(i => '· ' + esc(i.name) + (amt(i) ? ' ' + esc(amt(i)) : '')).join('<br>'),
+    meta: d.ingredients.length + '성분 중 ' + correct.length + '개가 정답'
+  };
+}
+
+$$('#seg button').forEach(b => b.addEventListener('click', () => {
+  noteMode = b.dataset.t;
+  $$('#seg button').forEach(x => x.classList.toggle('on', x === b));
+  $('#addHost').style.display = noteMode === 'add' ? '' : 'none';
+  $('#wrongHost').style.display = noteMode === 'wrong' ? '' : 'none';
+  if (noteMode === 'add' && !addQ) newAdd();
+  if (noteMode === 'wrong') renderWrong();
+}));
+
+/* ================= init ================= */
+buildFilters();
+renderCards();
+refreshWrongBadge();
+try {
+  const t = sessionStorage.getItem('ui_tab');
+  if (t && VIEWS[t]) goto(t);
+} catch (e) {}
+
+})();
+</script>
+</body>
+</html>
